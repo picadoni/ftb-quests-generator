@@ -16,6 +16,7 @@
   модификации, архивы, а также размещать прямые ссылки на его скачивание 
   на веб-ресурсах из чёрного списка автора, а именно:
   * ru-minecraft.ru (и любых его поддоменах и зеркалах).
+  * modrinth.com (и любых его поддоменах, API и зеркалах).
   Автор оставляет за собой право дополнять данный список в одностороннем 
   порядке в новых версиях соглашения;
 — Перезаливать исходный код или копии Инструмента на любые сторонние 
@@ -89,6 +90,7 @@ It is strictly PROHIBITED to:
   archives, as well as post direct download links to it on any web 
   resources included in the Author's blacklist, specifically:
   * ru-minecraft.ru (including any of its subdomains and mirrors).
+  * modrinth.com (including any of its subdomains, APIs, and mirrors).
   The Author reserves the right to expand this blacklist unilaterally in 
   future versions of this agreement;
 — Re-upload the source code or copies of the Tool to third-party platforms, 
@@ -155,6 +157,7 @@ May God bless your good deeds.
   ミラーサイトを含む）において、本ツール、そのフォーク、改変版、アーカイブを
   公開・再アップロード・配布すること、および直接ダウンロードリンクを掲載すること：
   * ru-minecraft.ru
+  * modrinth.com
   作者は、本規約の今後のバージョンにおいて、独自の判断でこのブラックリストを
   追加・更新する権利を留保します。
 — 販売または有料化（ペイウォールによるアクセス制限）を目的として、本ツールの
@@ -204,6 +207,7 @@ B. 間接的な商用利用（有料アクセスおよび収益化）：
 严禁以下行为：
 — 在作者黑名单所列的以下网站（包括其任何子域名及镜像站点）上发布、转载、分发本工具、其分支（Fork）、修改版或压缩包，以及发布其直接下载链接：
   * ru-minecraft.ru
+  * modrinth.com
   作者保留在今后本协议的新版本中单方面补充或更新此黑名单的权利；
 — 以出售或设置付费访问限制（付费墙，包括 Patreon、Boosty 等订阅平台）为目的，将本工具的源代码或副本转载至任何第三方平台或论坛；
 — 直接出售、出租或有偿分发使用本工具生成的任何文件、配置文件（Config）及任务线；
@@ -247,6 +251,7 @@ B. 间接商业使用（付费访问与商业变现）：
 嚴禁以下行為：
 — 在作者黑名單所列的以下網站（包含其任何子網域及鏡像站點）上發布、轉載、分發本工具、其分支（Fork）、修改版或壓縮檔，以及發布其直接下載連結：
   * ru-minecraft.ru
+  * modrinth.com
   作者保留在今後本協議的新版本中單方面補充或更新此黑名單的權利；
 — 以出售或設定付費存取限制（付費牆，包含 Patreon、Boosty 等訂閱平台）為目的，將本工具的原始碼或副本轉載至任何第三方平台或論壇；
 — 直接出售、出租或有償分發使用本工具生成的任何檔案、設定檔（Config）及任務線；
@@ -293,7 +298,8 @@ B. 間接商業使用（付費存取與商業營利）：
 다음 행위를 엄격히 금지합니다:
 — 저작자의 블랙리스트에 오른 웹사이트에 본 도구 자체, 포크(Fork), 수정본, 
   아카이브를 게시·재업로드·배포하거나 직접 다운로드 링크를 게재하는 행위:
-  * ru-minecraft.ru (및 모든 하위 도메인과 미러 사이트 포함).
+  * ru-minecraft.ru (및 모든 하위 도메인과 미러 사이트 포함);
+  * modrinth.com (및 모든 하위 도메인, API와 미러 사이트 포함).
   저작자는 향후 계약 버전에서 일방적으로 이 목록을 추가할 권리를 보유합니다;
 — 판매하거나 유료 결제(페이월)로 접근을 제한할 목적으로 외부 리소스, 포럼 및 
   플랫폼(Boosty, Patreon 및 유사 서비스 포함)에 소스 코드나 사본을 재업로드하는 행위;
