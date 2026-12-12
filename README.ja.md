@@ -6,7 +6,7 @@
 
 MinecraftのMOD **FTB Quests** 向けに、クエストライン、チャプター、幾何学レイアウト、および報酬を素早く作成できるWebベースのオンラインツールです。ブラウザ上で直接動作し、HEX-IDの自動生成、難易度調整、`.zip` 形式での一括ダウンロードに対応しています。
 
-* **Автор:** [picadoni](https://github.com/picadoni)
+* **作者:** [picadoni](https://github.com/picadoni)
 * **ライセンス:** 「アブソリュート」版使用許諾契約 (Charityware) — 詳細は [`LICENSE`](./LICENSE) をご覧ください。
 
 ---
