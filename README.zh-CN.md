@@ -4,7 +4,7 @@
 
 专为 **Minecraft FTB Quests** 模组打造的在线网页任务生成工具，可快速生成任务线、章节、几何布局及奖励配置。直接在浏览器中运行，支持自动生成 HEX-ID、难度调节以及一键打包下载 `.zip` 文件。
 
-* **作者:** [picadoni](https://github.com)
+* **作者:** [picadoni](https://github.com/picadoni)
 * **许可协议:** 《绝对》版许可协议 (Charityware) — 详情请参阅 [`LICENSE`](./LICENSE) 文件。
 
 ---
