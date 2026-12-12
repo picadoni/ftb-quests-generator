@@ -5,7 +5,7 @@
 
 **마인크래프트 FTB Quests** 모드의 퀘스트 라인, 챕터, 기하학적 배치 및 보상을 빠르게 제작할 수 있는 웹 기반 온라인 도구입니다. 자동 HEX-ID 생성, 난이도 조절, 원클릭 `.zip` 내보내기 기능을 지원하며 별도의 설치 없이 브라우저에서 바로 실행됩니다.
 
-* **제작자:** [picadoni](https://github.com)
+* **제작자:** [picadoni](https://github.com/picadoni)
 * **라이선스:** 「앱솔루트(Absolute)」 버전 라이선스 계약 (Charityware) — 자세한 내용은 [`LICENSE`](./LICENSE) 파일을 참조하세요.
 
 ---
