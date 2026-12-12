@@ -14,19 +14,43 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 
 ## 🚀 Development History & Changelog
 
-### 🗺️ FTB Quest Generator — Sun (Version 1.8) — [🚀 Launch / Запустить](https://picadoni.github.io/ftb-quests-generator/1.8/)
-* **Status:** In Development (Test Version)
-* **Updates:**
-  * **Generation & Progression Logic:**
-    1. **Questline Difficulty & Progression Curve:** Added 5 buttons to select quest behavior logic.
-    2. **Reward Balance & Logic:** Implemented 3 selectable buttons.
-    3. **Content Source:**
-       * Vanilla / Mods *(Not yet available, currently in development)*.
-  * **Theme Studio** for fine-tuning colors with presets and color pickers (customizable UI themes to your taste).
-  * Updated localization and translated new features/windows into all supported languages.
-  * Added quick theme presets for the generator (3 presets to choose from, or fine-tune to your taste via the theme menu).
+### 🗺️ FTB Quests Quest Generator — Moon (version 1.9)
+* **Status:** In Development (Test version on the way)
 
-> *The Sun is the beginning and the end, what is seen for the first time in life and what is seen for the very last time… The Sun is life and meadows bathed in warm rays — a place that can rightfully be called paradise, or perhaps…*
+### 🗺️ FTB Quests Quest Generator — Sun (version 1.8) — [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/1.8/)
+
+Updates:
+
+Generation & Progression Logic
+1. Questline difficulty and progression curve: added 5 buttons to choose the quest behavior logic.
+2. Reward logic and balance: implemented 3 selectable modes.
+3. Content pool: Vanilla / Mods (currently unavailable, in development).
+4. Improved reward logic: expanded the item pool, removed duplicates and repetitive experience bottles.
+5. Fixed "Pandora's Crate" — it now properly generates loot and localized names in all languages.
+
+Technical Part
+• Fixed code bugs, removed duplicates and dead code (while reviving features that previously could not function).
+• Fixed reward synchronization between browser cards and `.snbt` files in-game.
+• Fixed item count output in tasks (`count`) for accurate stack display in FTB Quests 1.12.2.
+• Fixed default chapter title synchronization when switching languages and reloading the page.
+
+Interface, Themes & Localization
+• Added a Theme & Fine Color Studio with presets and color pickers (customize the look to your taste).
+• Added quick theme presets for the generator (3 ready-made options or manual tuning).
+• Updated localization: translated new features and windows into all supported languages.
+• Added a "Third-Party Code" tab to the license modal featuring the MIT license for the pixel cat, a link to the author's GitHub, and licenses for the music tracks.
+• Expanded Korean localization: added missing translations for interface tooltips.
+
+Easter Eggs & Decor
+• Added a fun pixel cat (`oneko.js`) chasing the cursor — straight from the 80s–90s Japanese NEC PC-9801 computers.
+• Added a basket button in the header to send the cat to sleep at any time so it doesn't get in the way.
+
+Audio
+Added 2 background music tracks (embedded in HTML for offline playback):
+1. Cheers For Starlight by Chloe Wolfe / Chad Wolfe (OpenGameArt.org) — CC-BY 4.0 license (Creative Commons Attribution 4.0).
+2. PYNCHON by James Gargette / cinameng (OpenGameArt.org) — CC0 1.0 license (Public Domain).
+
+> *The Sun — the beginning and the end, what is seen for the first time in life and what is seen for the last time… The Sun is life and meadows bathed in warm rays, a place that can rightfully be called paradise, or perhaps…*
 
 ---
 
