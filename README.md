@@ -7,7 +7,7 @@
 
 A web-based online tool for quickly creating questlines, chapters, geometric layouts, and rewards for the **Minecraft FTB Quests** mod. Runs directly in your browser with automatic HEX-ID generation, difficulty scaling, and one-click `.zip` export.
 
-* **Author:** [picadoni](https://github.com)
+* **Author:** [picadoni](https://github.com/picadoni)
 * **License:** "Absolute" Version License Agreement (Charityware) — see [`LICENSE`](./LICENSE) for details.
 
 ---
