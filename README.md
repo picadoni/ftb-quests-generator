@@ -73,6 +73,8 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
   * Added renaming and manual selection features for the Pandora Chest.
   * Added manual reward selection mode for chests.
 
+Youtube video - https://youtu.be/75AIwFYsQ3Q
+
 > *Spaceport — as the name suggests, it is a hub for loading and unloading spaceships, shuttles, and interdimensional rockets. In any case, it is the very place that determines the success of spaceflights and serves as the heart of logistics upon which everything depends...!*
 
 ---
