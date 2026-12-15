@@ -155,6 +155,8 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
   * *Other shapes/presets are in development (34 planned initially, with more possible later).*
   * Added future placeholders/templates for: Magic Mods, Japanese Mods, Industrial Mods.
 
+Youtube video - https://youtu.be/EVXj0tTaYNk
+
 > *Supernova — essentially a flash, the moment of birth or oblivion/death of a star or planet. In our case, it is the collision of two interests, desires, and aspirations that sparked this very supernova — born and expanding right now...!*
 
 ---
