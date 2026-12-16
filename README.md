@@ -32,6 +32,8 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 
 > *The Moon is the night sun. While the Sun shines by day and gives warmth, the Moon shines by night: illuminating meadows and fields, revealing what is hidden in the dark. For without the Moon, there would be no light in the night…*
 
+---
+
 ### 🗺️ FTB Quests Quest Generator — Sun (version 1.8) — [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/1.8/)
 * **Updates:**
   * **Generation & Progression Logic:**
