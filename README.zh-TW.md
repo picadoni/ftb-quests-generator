@@ -11,7 +11,7 @@
 
 ## 🚀 開發歷程與更新日誌
 
-### 🗺️ FTB Quests — 任務生成器 — 月亮（版本 1.9）
+### 🗺️ FTB Quests — 任務生成器 — 月亮（版本 1.9）[🚀 啟動](https://picadoni.github.io/ftb-quests-generator/)
 * **狀態：** 開發中（測試版）
 * **更新內容：**
   * 新增了程式圖示 / 網站 Favicon（與正式網站一致）。
