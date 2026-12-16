@@ -7,6 +7,7 @@
 
 * **제작자:** [picadoni](https://github.com/picadoni)
 * **라이선스:** 「앱솔루트(Absolute)」 버전 라이선스 계약 (Charityware) — 자세한 내용은 [`LICENSE`](./LICENSE) 파일을 참조하세요.
+* **서드파티 라이선스:** MIT, CC-BY 4.0 및 CC0 1.0 — 자세한 내용은 [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt)를 참조하세요.
 
 ---
 
