@@ -1,0 +1,197 @@
+============================================================
+МОДУЛЬ: oneko.js (Пиксельный кот-курсор)
+АВТОР: adryd (https://github.com/adryd325/oneko.js)
+ЛИЦЕНЗИЯ: Лицензия MIT
+============================================================
+
+Авторское право © 2022 adryd
+
+Настоящим предоставляется бесплатное разрешение любому лицу, получившему копию данного программного обеспечения и сопутствующей документации (далее — «Программное обеспечение»), на безограничительное использование Программного обеспечения, включая, помимо прочего, права на использование, копирование, изменение, объединение, публикацию, распространение, сублицензирование и/или продажу копий Программного обеспечения, а также лицам, которым предоставляется данное Программное обеспечение, при соблюдении следующих условий:
+
+Указанное выше уведомление об авторском праве и данное уведомление о разрешении должны быть включены во все копии или существенные части Программного обеспечения.
+
+ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, СООТВЕТСТВИЯ ПО ЕГО КОНКРЕТНОМУ НАЗНАЧЕНИЮ И ОТСУТСТВИЯ НАРУШЕНИЙ ПРАВ. НИ В КАКОМ СЛУЧАЕ АВТОРЫ ИЛИ ПРАВООБЛАДАТЕЛИ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ПО КАКИМ-ЛИБО ИСКАМ, ЗА УЩЕРБ ИЛИ ПО ИНЫМ ТРЕБОВАНИЯМ, В ТОМ ЧИСЛЕ ПРИ ДЕЙСТВИИ КОНТРАКТА, ДЕЛИКТЕ ИЛИ ИНОЙ СИТУАЦИИ, ВОЗНИКШИМ ИЗ-ЗА ИСПОЛЬЗОВАНИЯ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ ИЛИ ИНЫХ ДЕЙСТВИЙ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ.
+
+============================================================
+АУДИО: Cheers For Starlight (Фоновая музыка)
+АВТОР: Chloe Wolfe / Chad Wolfe (OpenGameArt.org)
+ЛИЦЕНЗИЯ: CC-BY 4.0 (Creative Commons Attribution 4.0)
+============================================================
+
+Произведение «Cheers For Starlight» создано автором Chloe Wolfe (указание авторства: Chad Wolfe) и распространяется по международной публичной лицензии Creative Commons «С указанием авторства» 4.0 Всемирная (CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.ru).
+В данный проект включена сжатая версия трека для автономного воспроизведения.
+
+============================================================
+АУДИО 2: PYNCHON (Фоновая музыка)
+АВТОР: James Gargette / cinameng (OpenGameArt.org)
+ЛИЦЕНЗИЯ: CC0 1.0 (Общественное достояние)
+============================================================
+
+Произведение «PYNCHON» создано автором James Gargette (cinameng) и передано в общественное достояние по лицензии Creative Commons CC0 1.0 Универсальная (https://creativecommons.org/publicdomain/zero/1.0/deed.ru).
+В данный проект включена сжатая версия трека для автономного воспроизведения.
+
+
+============================================================
+MODULE: oneko.js (Pixel Cat Cursor)
+AUTHOR: adryd (https://github.com/adryd325/oneko.js)
+LICENSE: MIT License
+============================================================
+
+Copyright © 2022 adryd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+============================================================
+AUDIO: Cheers For Starlight (Background Music)
+AUTHOR: Chloe Wolfe / Chad Wolfe (OpenGameArt.org)
+LICENSE: CC-BY 4.0 (Creative Commons Attribution 4.0)
+============================================================
+
+"Cheers For Starlight" by Chloe Wolfe (Attribution: Chad Wolfe) is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0: https://creativecommons.org/licenses/by/4.0/).
+A compressed version of the track is embedded for offline playback.
+
+============================================================
+AUDIO 2: PYNCHON (Background Music)
+AUTHOR: James Gargette / cinameng (OpenGameArt.org)
+LICENSE: CC0 1.0 (Public Domain Dedication)
+============================================================
+
+"PYNCHON" by James Gargette (cinameng) is dedicated to the public domain under Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+A compressed version of the track is embedded for offline playback.
+
+
+
+============================================================
+モジュール: oneko.js (ピクセル猫カーソル)
+作成者: adryd (https://github.com/adryd325/oneko.js)
+ライセンス: MIT ライセンス
+============================================================
+
+Copyright © 2022 adryd
+
+以下に定める条件に従い、本ソフトウェアおよび関連文書のファイル（以下「ソフトウェア」）の複製を取得するすべての人に対し、ソフトウェアを無制限に扱うことを無償で許可します。これには、ソフトウェアの複製を使用、複写、変更、結合、掲載、頒布、サブライセンス、および/または販売する権利、およびソフトウェアを提供する相手に同じことを許可する権利も無制限に含まれます。
+
+上記の著作権表示および本許諾表示を、ソフトウェアのすべての複製または重要な部分に記載するものとします。
+
+ソフトウェアは「現状のまま」で、明示であるか暗黙であるかを問わず、何らの保証もなく提供されます。ここでいう保証とは、商品性、特定の目的への適合性、および権利非侵害についての保証も含みますが、それに限定されるものではありません。作者または著作権者は、契約行為、不法行為、またはそれ以外であろうと、ソフトウェアに起因または関連し、あるいはソフトウェアの使用またはその他の扱いによって生じる一切の請求、損害、その他の義務について何らの責任も負わないものとします。
+
+============================================================
+オーディオ: Cheers For Starlight（BGM）
+作成者: Chloe Wolfe / Chad Wolfe (OpenGameArt.org)
+ライセンス: CC-BY 4.0 (クリエイティブ・コモンズ 表示 4.0 国際)
+============================================================
+
+「Cheers For Starlight」は Chloe Wolfe（クレジット表記：Chad Wolfe）によって作成され、クリエイティブ・コモンズ 表示 4.0 国際 ライセンス（CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.ja）の下で提供されています。
+本プロジェクトには、オフライン再生用に圧縮されたバージョンが組み込まれています。
+
+============================================================
+オーディオ 2: PYNCHON（BGM）
+作成者: James Gargette / cinameng (OpenGameArt.org)
+ライセンス: CC0 1.0 (パブリック・ドメイン)
+============================================================
+
+「PYNCHON」は James Gargette（cinameng）によって作成され、クリエイティブ・コモンズ CC0 1.0 全世界 パブリック・ドメイン提供（https://creativecommons.org/publicdomain/zero/1.0/deed.ja）の下で公開されています。
+本プロジェクトには、オフライン再生用に圧縮されたバージョンが組み込まれています。
+
+
+============================================================
+模块：oneko.js（像素猫咪光标）
+作者：adryd (https://github.com/adryd325/oneko.js)
+许可证：MIT 许可证
+============================================================
+
+版权所有 © 2022 adryd
+
+特此免费授予任何获得本软件及相关文档文件（以下简称“软件”）副本的人不受限制地处置本软件的权利，包括但不限于使用、复制、修改、合并、发布、分发、再许可和/或出售本软件副本的权利，以及允许获得本软件的人这样做，但须符合以下条件：
+
+上述版权声明和本许可声明应包含在本软件的所有副本或主要部分中。
+
+本软件按“原样”提供，不作任何明示或暗示的保证，包括但不限于对适销性、特定用途适用性和非侵权性的保证。在任何情况下，作者或版权持有人均不对因本软件或本软件的使用或其他交易而产生的、与之相关的任何索赔、损害或其他责任承担责任，无论是在合同诉讼、侵权诉讼还是其他诉讼中。
+
+============================================================
+音频：Cheers For Starlight（背景音乐）
+作者：Chloe Wolfe / Chad Wolfe (OpenGameArt.org)
+许可证：CC-BY 4.0（知识共享 署名 4.0 国际许可协议）
+============================================================
+
+《Cheers For Starlight》由 Chloe Wolfe（署名：Chad Wolfe）创作，并依据知识共享 署名 4.0 国际许可协议（CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.zh-hans）进行许可。
+本项目中嵌入了用于离线播放的压缩版本。
+
+============================================================
+音频 2：PYNCHON（背景音乐）
+作者：James Gargette / cinameng (OpenGameArt.org)
+许可证：CC0 1.0（公共领域贡献）
+============================================================
+
+《PYNCHON》由 James Gargette（cinameng）创作，并依据知识共享 CC0 1.0 通用公共领域贡献（https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans）发布。
+本项目中嵌入了用于离线播放的压缩版本。
+
+
+============================================================
+模組：oneko.js（像素貓咪游標）
+作者：adryd (https://github.com/adryd325/oneko.js)
+許可證：MIT 許可證
+============================================================
+
+版權所有 © 2022 adryd
+
+特此免費授予任何獲得本軟體及相關文件檔案（以下簡稱「軟體」）副本的人不受限制地處置本軟體的權利，包括但不限於使用、複製、修改、合併、發布、分發、再授權和/或出售本軟體副本的權利，以及允許獲得本軟體的人這樣做，但須符合以下條件：
+
+上述版權聲明和本許可聲明應包含在本軟體的所有副本或主要部分中。
+
+本軟體按「原樣」提供，不作任何明示或暗示的保證，包括但不限於對適銷性、特定用途適用性和非侵權性的保證。在任何情況下，作者或版權持有人均不對因本軟體或本軟體的使用或其他交易而產生的、與之相關的任何索賠、損害或其他責任承擔責任，無論是在合約訴訟、侵權訴訟還是其他訴訟中。
+
+============================================================
+音訊：Cheers For Starlight（背景音樂）
+作者：Chloe Wolfe / Chad Wolfe (OpenGameArt.org)
+許可證：CC-BY 4.0（創用 CC 姓名標示 4.0 國際 授權條款）
+============================================================
+
+《Cheers For Starlight》由 Chloe Wolfe（姓名標示：Chad Wolfe）創作，並依據創用 CC 姓名標示 4.0 國際 授權條款（CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.zh-hant）進行授權。
+本專案中嵌入了用於離線播放的壓縮版本。
+
+============================================================
+音訊 2：PYNCHON（背景音樂）
+作者：James Gargette / cinameng (OpenGameArt.org)
+許可證：CC0 1.0（公眾領域貢獻宣告）
+============================================================
+
+《PYNCHON》由 James Gargette（cinameng）創作，並依據創用 CC CC0 1.0 通用公眾領域貢獻宣告（https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant）發布。
+本專案中嵌入了用於離線播放的壓縮版本。
+
+
+============================================================
+모듈: oneko.js (픽셀 고양이 커서)
+작성자: adryd (https://github.com/adryd325/oneko.js)
+라이선스: MIT 라이선스
+============================================================
+
+저작권 © 2022 adryd
+
+이 소프트웨어와 관련 문서 파일(이하 "소프트웨어")의 사본을 취득하는 모든 사람에게, 사용, 복사, 수정, 병합, 게시, 배포, 서브라이선스 및/또는 소프트웨어 사본 판매를 포함하되 이에 국한되지 않고 소프트웨어를 제한 없이 취급할 수 있는 권한 및 소프트웨어를 제공받는 사람에게 그렇게 하도록 허용할 수 있는 권한을 무료로 부여합니다. 단, 다음 조건을 준수해야 합니다:
+
+위의 저작권 표시와 이 허가 표시는 소프트웨어의 모든 사본 또는 중요한 부분에 포함되어야 합니다.
+
+소프트웨어는 상품성, 특정 목적에의 적합성 및 비침해성에 대한 보증을 포함하되 이에 국한되지 않고 명시적이든 묵시적이든 어떠한 종류의 보증도 없이 "있는 그대로" 제공됩니다. 어떠한 경우에도 작성자나 저작권자는 계약, 불법 행위 또는 기타 행위로 인해 소프트웨어 또는 소프트웨어의 사용이나 기타 거래와 관련하여 발생하는 모든 청구, 손해 또는 기타 책임에 대해 책임을 지지 않습니다.
+
+============================================================
+오디오: Cheers For Starlight (배경 음악)
+작성자: Chloe Wolfe / Chad Wolfe (OpenGameArt.org)
+라이선스: CC-BY 4.0 (크리에이티브 커먼즈 저작자표시 4.0 국제)
+============================================================
+
+"Cheers For Starlight"는 Chloe Wolfe(저작자 표시: Chad Wolfe)가 제작하였으며, 크리에이티브 커먼즈 저작자표시 4.0 국제 라이선스(CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.ko)에 따라 배포됩니다.
+이 프로젝트에는 오프라인 재생을 위해 압축된 버전이 포함되어 있습니다.
+
+============================================================
+오디오 2: PYNCHON (배경 음악)
+작성자: James Gargette / cinameng (OpenGameArt.org)
+라이선스: CC0 1.0 (퍼블릭 도메인 기증)
+============================================================
+
+"PYNCHON"은 James Gargette(cinameng)가 제작하였으며, 크리에이티브 커먼즈 CC0 1.0 보편적 퍼블릭 도메인 기증(https://creativecommons.org/publicdomain/zero/1.0/deed.ko)에 따라 제공됩니다.
+이 프로젝트에는 오프라인 재생을 위해 압축된 버전이 포함되어 있습니다.
