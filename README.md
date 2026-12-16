@@ -9,6 +9,8 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 
 * **Author:** [picadoni](https://github.com/picadoni)
 * **License:** "Absolute" Version License Agreement (Charityware) — see [`LICENSE`](./LICENSE) for details.
+* **Third-Party Licenses:** MIT, CC-BY 4.0 & CC0 1.0 — see [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt) for details.
+
 
 ---
 
