@@ -8,6 +8,7 @@ MinecraftのMOD **FTB Quests** 向けに、クエストライン、チャプタ�
 
 * **作者:** [picadoni](https://github.com/picadoni)
 * **ライセンス:** 「アブソリュート」版使用許諾契約 (Charityware) — 詳細は [`LICENSE`](./LICENSE) をご覧ください。
+* **サードパーティライセンス:** MIT、CC-BY 4.0、CC0 1.0 — 詳細は [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt) をご覧ください。
 
 ---
 
