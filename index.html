@@ -311,10 +311,63 @@
     transition: opacity 0.15s ease;
     z-index: -1; /* Уводим под текст и кнопки */
 }
-
-
+.scroll-dock {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translate(-34px, -50%);
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    background: rgba(168, 213, 236, 0.88);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.15);
+    opacity: 0.55;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    overflow: hidden;
+}
+.scroll-dock:hover {
+    transform: translate(0, -50%);
+    opacity: 1;
+}
+.scroll-dock-btns {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    gap: 4px;
+}
+.scroll-dock-btns button {
+    width: 26px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #2c3e50;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.15s;
+}
+.scroll-dock-btns button:hover {
+    background: #ffffff;
+}
+.scroll-dock-tab {
+    width: 14px;
+    text-align: center;
+    font-size: 11px;
+    color: #2c3e50;
+    user-select: none;
+    cursor: pointer;
+    order: 2;
+}
 
     </style>
+	  <!-- Иконка офлайн софтятины, надеюсь будет норм смотертся в других браузерах, а да пох, мне нравится и ладно..!!!! -->
+  <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,AAABAAMAMDAAAAEAIACoJQAANgAAACAgAAABACAAqBAAAN4lAAAQEAAAAQAgAGgEAACGNgAAKAAAADAAAABgAAAAAQAgAAAAAACAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAOQAAAGEAAAB+AAAAiwAAAJAAAACHAAAAdAAAAFQAAAApAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvAAAAlwAAAOoAAAD/RERE/3d3d/+cnJz/srKy/7e3t/+urq7/nZ2d/3h4eP9FRUX/AwMD/wAAANsAAACMAAAALwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZQAAAPAjIyP/n5+f//////////////////////////////////////////////////////////////////////+srKz/QkJC/wAAAPYAAACAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AAAD2SEhI//v7+/////////////////////////////////////////////////////////////////////////////////////////////////+ZmZn/AAAA/wAAAJ0AAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoQAAAP/x8fH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7S0tP8AAAD/AAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADWR0dH////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////hYWF/wAAAOYAAAAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANxra2v///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8HBwf/AAAAUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtkxMTP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////VlZW/wAAAIMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABXAgIC/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////42Njf8AAACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+vr6//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+Wlpb/AAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHpWVlb/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Y2Nj/wAAAE0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w4ODv8AAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMTMzM/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAADXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgqenp/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9dXV3/AAAAVgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAA9wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5P/////////////////////////////////////4+Pj/m5ub/19fX/8/Pz//PDw8/1lZWf+ZmZn////////////////////////////////////////////////////////////////////////////////////////////e3t7/7Ozs////////////////////////////////////////////Kioq/wAAAFcAAAAAAAAAAAAAAAAAAAAACQkJ+P//////////////////////////o6Oj/wMDA/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/yoqKv/s7Oz/////////////////////////////////////////////////////////////////2NjY/wAAAP8AAAD/AAAA/wAAAP/q6ur/////////////////////////////////np6e/wAAANMAAAAAAAAAAAAAAAAAAAAAFRUV+f////////////////////8ICAj/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/U1NT////////////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD//////////////////////////////////////wAAAP8AAAAIAAAAAAAAAAAAAAAACQkJ6f///////////////wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP//////////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/eXl5/////////////////////////////////wAAAP8AAABeAAAAAAAAAAAAAAAAAAAAx///////////goKC/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/////////////////////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/hISE/////////////////////////////////yQkJP8AAACgAAAAAAAAAAAAAAAAAAAAlP//////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/2hoaP+xsbH/jY2N/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA////////////////////////////////////////////9PT0/wAAAP8AAAD/AAAA/wAAAP8AAAD//////////////////////////////////////z09Pf8AAADQAAAAAAAAAAAAAAAAAAAATru7u///////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/sbGx//////////////////////86Ojr/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/ywsLP////////////////////////////////////////////////+Ghob/VFRU/4GBgf///////////////////////////////////////////zc3N/8AAADvAAAAAAAAAAAAAAAAAAAAAFtbW//X19f/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/////////////////////////////////AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP95eXn//////////////////////////////////////////////////////////////////////////////////////////////////////wUFBf8AAAD7AAAAAAAAAAAAAAAAAAAAAAAAALrT09P/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/////////////////////////////////VlZW/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ubm5/////////////////////////////////////////////////////////////////////////////////////////////////wAAAP8AAAD3AAAAAAAAAAAAAAAAAAAAAAAAADlsbGz/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/HBwc////////////////////////////ERER/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/8bGxv//////////////////////////////////////////////////////////////////////////////////////X19f/wAAAP8AAADeAAAAAAAAAAAAAAAAAAAAAAAAAAAODg7dAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wgICP/IyMj///////X19f9GRkb/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP+AgID////////////////////////////////////////////////////////////////////////////MzMz/AAAA/wAAAP8AAAC1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/ISEh/////////////////////////////////////////////////////////////////5SUlP8AAAD/AAAA/wAAAP8AAAB0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArQAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP9TU1P/2NjY//////////////////////////////////////+cnJz/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAAdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPsAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8hISH/RkZG/1BQUP86Ojr/AgIC/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAOIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUwAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEIAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAABzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAA+AAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAJoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKsAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1AAAA6gAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAABNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFcAAADsAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAsgAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOgAAALAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAKkAAAAaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAAJMAAADVAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA6QAAAKUAAABTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAqAAAAQgAAAEoAAABGAAAANwAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////wAA////////AAD///////8AAP///////wAA//8AP///AAD/+AAD//8AAP/gAAB//wAA/4AAAB//AAD/AAAAD/8AAP4AAAAD/wAA/AAAAAH/AAD4AAAAAP8AAPAAAAAAfwAA8AAAAAA/AADgAAAAAB8AAOAAAAAADwAAwAAAAAAPAADAAAAAAAcAAMAAAAAABwAAwAAAAAADAADAAAAAAAMAAMAAAAAAAQAAwAAAAAABAADAAAAAAAEAAMAAAAAAAQAAwAAAAAABAADgAAAAAAEAAOAAAAAAAQAA4AAAAAABAADwAAAAAAEAAPAAAAAAAQAA+AAAAAABAAD8AAAAAAMAAPwAAAAAAwAA/gAAAAAHAAD/AAAAAAcAAP+AAAAADwAA/8AAAAAfAAD/8AAAAD8AAP/4AAAAfwAA//4AAAD/AAD//4AAA/8AAP//8AAf/wAA////Af//AAD///////8AAP///////wAA////////AAD///////8AACgAAAAgAAAAQAAAAAEAIAAAAAAAgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAAAAoRUVFd1JSUn/Z2dn/2tra/9fX1//Ojo68QAAAMAAAAB9AAAAJwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACINDQ0/76+vv////////////////////////////////////////////////+kpKT/JSUl7wAAAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2Dw8P//f39///////////////////////////////////////////////////////////////////////+fn5/0BAQP8AAABlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXGFhYf///////////////////////////////////////////////////////////////////////////////////////////+zs7P8AAADYAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBkZGT///////////////////////////////////////////////////////////////////////////////////////////////////////////9WVlb/AAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRUV//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+MjIz/AAAAKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJf+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////92dnb/AAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAQEBA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8dHR3oAAAAAAAAAAAAAAAAAAAAAAAAAEPDw8P///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAB6AAAAAAAAAAAAAAAAAAAAfv/////////////////////////////////////5+fn//////////////////////////////////////////////////////////////////////////////////////////////////////z8/P/8AAAAAAAAAAAAAAAAAAACd////////////////9PT0/1NTU/8AAAD/AAAA/wAAAP8AAAD/EhIS/6Kiov////////////////////////////////////////////////8wMDD/CQkJ/4ODg///////////////////////vb29/wAAAHAAAAAAAAAAAAAAAJ3//////////5WVlf8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP//////////////////////////////////////LS0t/wAAAP8AAAD/AAAA/4KCgv//////////////////////AAAA1wAAAAAAAAAAAAAAhf/////g4OD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP/v7+////////////////////////////9ERET/AAAA/wAAAP8AAAD/MjIy//////////////////////8CAgL/AAAAAAAAAAAAAABS/////0tLS/8AAAD/AAAA/wAAAP8AAAD/xsbG/9TU1P8yMjL/AAAA/wAAAP8AAAD/AAAA/wAAAP////////////////////////////////8bGxv/AAAA/wAAAP/r6+v//////////////////////x4eHv8AAAAiAAAAAAAAAAHQ0ND/Dw8P/wAAAP8AAAD/AAAA/7y8vP////////////////8sLCz/AAAA/wAAAP8AAAD/AAAA/wAAAP//////////////////////////////////////////////////////////////////////AAAA/wAAADcAAAAAAAAAAFBQUMYbGxv/AAAA/wAAAP8AAAD/gICA/////////////////6mpqf8AAAD/AAAA/wAAAP8AAAD/AAAA/ysrK/////////////////////////////////////////////////////////////////8AAAD/AAAAMgAAAAAAAAAAAAAAOhwcHP8AAAD/AAAA/wAAAP8AAAD/kZGR///////+/v7/CwsL/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/ycnJ///////////////////////////////////////////////////////JSUl/wAAAP8AAAASAAAAAAAAAAAAAAAAAAAAygAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP/Dw8P//////////////////////////////////////x0dHf8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAKAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/W1tb/5CQkP+YmJj/dHR0/xwcHP8AAAD/AAAA/wAAAP8AAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABfAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAACaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAA7AAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdgAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAACbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG8AAADmAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAC4AAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAAAZgAAAKMAAADNAAAA6AAAAPEAAADoAAAAzAAAAJ4AAABaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////4AP//4AA//4AAD/8AAAP+AAAB/gAAAPwAAAB8AAAAeAAAADgAAAA4AAAAGAAAABgAAAAYAAAACAAAAAwAAAAMAAAADgAAAB4AAAAfAAAAH4AAAD/AAAB/4AAA//gAAf/+AAP//4Af////////////////8oAAAAEAAAACAAAAABACAAAAAAAEAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAVhoaGn8hISGCAAAAYwAAAB0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiIiKo2tra////////////////////////////iYmJ5wAAAE4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwcHDx////////////////////////////////////////////////T09PwwAAAAAAAAAAAAAAAAAAAAAnJyew//////////////////////////////////////////////////////////+AgIDeAAAAAAAAAAAAAAAA3t7e/////////////////////////////////////////////////////////////////yoqKpoAAAAAAAAAOf//////////o6Oj/2JiYv+CgoL///////////////////////////+Tk5P//Pz8///////c3Nz/AAAACQAAADr/////AAAA/wAAAP8AAAD/AAAA/wAAAP/CwsL///////////+jo6P/AAAA/wAAAP///////////wAAAGwAAAAHqKio/wAAAP8iIiL//////2VlZf8AAAD/AAAA/+Tk5P///////////3Z2dv+8vLz///////////8AAACYAAAAABsbG88AAAD/BgYG///////W1tb/AAAA/wAAAP8AAAD/+fn5///////////////////////w8PD/AAAAkwAAAAAAAAAkAAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP9xcXH/19fX/9/f3/+Li4v/AAAA/wAAAFYAAAAAAAAAAAAAAGcAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP4AAAAAAAAAAAAAAAAAAAAAAAAAVgAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAAmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAogAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAMYAAAARAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAGQAAABtAAAAUQAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AADwPwAA4A8AAMAHAACAAwAAgAEAAAAAAAAAAAAAAAAAAIAAAACAAAAAwAEAAOABAADwAwAA/g8AAP//AAA=">
+</head>
 </head>
 <body>
 
@@ -1142,23 +1195,27 @@ function switchLicenseTab(tab) {
             <div style="flex: 2;">
                 <!-- ДОБАВИЛ id="targetLabel" -->
                 <label id="targetLabel">2. Выберите цель задания:</label>
+				<!-- Поиск по целям-->
+				<input type="text" id="qTargetSearch" oninput="filterSelectOptions('qTarget', this.value)" placeholder="🔍 Фильтр целей..." style="margin-bottom: 6px; padding: 6px 10px; font-size: 12px;">
                 <select id="qTarget"></select>
             </div>
-            <div style="flex: 1;">
-                <!-- ДОБАВИЛ id="lblQTargetCount" -->
-                <label id="lblQTargetCount">Кол-во целей:</label>
-                <select id="qTargetCount">
-                    <option value="1">1 шт / 1 моб</option>
-                    <option value="10">10 шт / 10 мобов</option>
-                    <option value="50">50 шт / 50 мобов</option>
-                    <option value="100" selected>100 шт / 100 мобов</option>
-                </select>
-            </div>
+			<div style="flex: 1;">
+				<label id="lblQTargetCount">Кол-во целей:</label>
+				<div style="display: flex; gap: 4px; margin-bottom: 6px;">
+					<button type="button" class="btn-rnd" style="padding: 3px 6px; font-size: 11px; flex: 1;" onclick="document.getElementById('qTargetCount').value=1">1</button>
+					<button type="button" class="btn-rnd" style="padding: 3px 6px; font-size: 11px; flex: 1;" onclick="document.getElementById('qTargetCount').value=16">16</button>
+					<button type="button" class="btn-rnd" style="padding: 3px 6px; font-size: 11px; flex: 1;" onclick="document.getElementById('qTargetCount').value=32">32</button>
+					<button type="button" class="btn-rnd" style="padding: 3px 6px; font-size: 11px; flex: 1;" onclick="document.getElementById('qTargetCount').value=64">64</button>
+				</div>
+				<input type="number" id="qTargetCount" min="1" max="100000" value="16" style="width: 100%; padding: 8px 10px; border-radius: 3px; border: 1px solid #cccbc4; text-align: center; font-weight: bold;">
+			</div>
         </div>
 
         <div class="form-group">
             <!-- ДОБАВИЛ id="lblQReward" -->
             <label id="lblQReward">3. Выберите награду за выполнение:</label>
+			<!-- Поиск по наградам-->
+			<input type="text" id="qRewardSearch" oninput="filterSelectOptions('qReward', this.value)" placeholder="🔍 Фильтр наград..." style="margin-bottom: 6px; padding: 6px 10px; font-size: 12px;">
             <div style="display:flex; gap: 10px;">
                 <select id="qReward" style="flex: 2;"></select>
                 <input type="text" id="qRewardCount" value="4" style="flex: 1; text-align: center;">
@@ -1197,6 +1254,18 @@ function switchLicenseTab(tab) {
         <div id="alertContainer"></div>
     </div>
 </div>
+
+<div id="scrollDock" class="scroll-dock">
+    <div class="scroll-dock-tab">▸</div>
+    <div class="scroll-dock-btns">
+        <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Вверх">▲</button>
+        <button type="button" onclick="window.scrollTo({top: document.body.scrollHeight / 2 - window.innerHeight / 2, behavior: 'smooth'})" title="В центр">●</button>
+        <button type="button" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})" title="Вниз">▼</button>
+    </div>
+</div>
+
+
+
 <script>
 // =========================================================================
 // [КОСМОПОРТ 1.6]: ПОЛНЫЙ РЕЕСТР ПРЕДМЕТОВ MINECRAFT 1.12.2 (ДЛЯ UI ТАБЛИЦЫ)
@@ -1208,7 +1277,7 @@ window.lootRegistry = {
         { id: "minecraft:gold_ingot", name_ru: "Золотой слиток", name_en: "Gold Ingot", icon: "👑", enabled: true, weight: 50, min: 1, max: 4 },
         { id: "minecraft:diamond", name_ru: "Алмаз", name_en: "Diamond", icon: "💎", enabled: true, weight: 20, min: 1, max: 2 },
         { id: "minecraft:emerald", name_ru: "Изумруд", name_en: "Emerald", icon: "❇️", enabled: true, weight: 30, min: 1, max: 3 },
-        { id: "minecraft:lapis_lazuli", name_ru: "Лазурит", name_en: "Lapis Lazuli", icon: "🔷", enabled: false, weight: 60, min: 4, max: 12 },
+        { id: "minecraft:dye", damage: 4, name_ru: "Лазурит", name_en: "Lapis Lazuli", icon: "🔷", enabled: false, weight: 60, min: 4, max: 12 },
         { id: "minecraft:quartz", name_ru: "Кварц Нижнего мира", name_en: "Nether Quartz", icon: "🪨", enabled: false, weight: 70, min: 3, max: 10 }
     ],
     plants: [
@@ -1718,7 +1787,7 @@ window.allMinecraftItems = {
         { id: "minecraft:diamond", name_ru: "Алмаз" },
         { id: "minecraft:emerald", name_ru: "Изумруд" },
         { id: "minecraft:redstone", name_ru: "Редстоун" },
-        { id: "minecraft:lapis_lazuli", name_ru: "Лазурит" },
+        { id: "minecraft:dye", damage: 4, name_ru: "Лазурит" },
         { id: "minecraft:quartz", name_ru: "Кварц Нижнего мира" },
         { id: "minecraft:glowstone_dust", name_ru: "Светопыль" },
         { id: "minecraft:obsidian", name_ru: "Обсидиан" },
@@ -1904,14 +1973,14 @@ window.lootPresets = {
             { id: "minecraft:light_weighted_pressure_plate", weight: 45, min: 1, max: 2 },
             { id: "minecraft:heavy_weighted_pressure_plate", weight: 45, min: 1, max: 2 },
 			{ id: "minecraft:redstone_ore", weight: 50, min: 2, max: 6 },
-            { id: "minecraft:redstone_wire", weight: 70, min: 4, max: 16 },
+            { id: "minecraft:redstone", weight: 70, min: 4, max: 16 },
             { id: "minecraft:redstone_torch", weight: 60, min: 2, max: 6 }
         ]
     },
     neptune: {
         name_ru: "Сундук Нептуна (Замёрзший океан)", name_en: "Neptune Crate", color: 2437340,
         items: [
-            { id: "minecraft:lapis_lazuli", weight: 110, min: 4, max: 16 },
+            { id: "minecraft:lapis_block", weight: 90, min: 2, max: 6 },
             { id: "minecraft:lapis_ore", weight: 80, min: 1, max: 4 },
             { id: "minecraft:ice", weight: 100, min: 8, max: 32 },
             { id: "minecraft:snow", weight: 90, min: 4, max: 16 },
@@ -2233,7 +2302,7 @@ window.lootRegistry = {
         { id: "minecraft:gold_ingot", name_ru: "Золотой слиток", name_en: "Gold Ingot", icon: "👑", enabled: true, weight: 50, min: 1, max: 4 },
         { id: "minecraft:diamond", name_ru: "Алмаз", name_en: "Diamond", icon: "💎", enabled: true, weight: 20, min: 1, max: 2 },
         { id: "minecraft:emerald", name_ru: "Изумруд", name_en: "Emerald", icon: "❇️", enabled: true, weight: 30, min: 1, max: 3 },
-        { id: "minecraft:lapis_lazuli", name_ru: "Лазурит", name_en: "Lapis Lazuli", icon: "🔷", enabled: false, weight: 60, min: 4, max: 12 },
+        { id: "minecraft:lapis_block", name_ru: "Лазуритовый блок", name_en: "Lapis Lazuli Block", icon: "🟦", enabled: false, weight: 40, min: 1, max: 4 },
         { id: "minecraft:quartz", name_ru: "Кварц Нижнего мира", name_en: "Nether Quartz", icon: "🪨", enabled: false, weight: 70, min: 3, max: 10 },
         { id: "minecraft:coal_ore", name_ru: "Угольная руда", name_en: "Coal Ore", icon: "⛏️", enabled: false, weight: 40, min: 1, max: 4 },
         { id: "minecraft:iron_ore", name_ru: "Железная руда", name_en: "Iron Ore", icon: "⛏️", enabled: false, weight: 35, min: 1, max: 4 },
@@ -2300,7 +2369,7 @@ window.lootRegistry = {
         { id: "minecraft:concrete", name_ru: "Бетон", name_en: "Concrete", icon: "🧱", enabled: false, weight: 65, min: 16, max: 64 },
         { id: "minecraft:concrete_powder", name_ru: "Цемент (сухой бетон)", name_en: "Concrete Powder", icon: "⏳", enabled: false, weight: 65, min: 16, max: 64 },
         { id: "minecraft:crafting_table", name_ru: "Верстак", name_en: "Crafting Table", icon: "📦", enabled: false, weight: 60, min: 1, max: 1 },
-        { id: "minecraft:double_stone_slab", name_ru: "Цельный каменный блок (Двойная плита)", name_en: "Double Stone Slab", icon: "🪨", enabled: false, weight: 40, min: 4, max: 16 },
+        { id: "minecraft:stone_slab", name_ru: "Цельный каменный блок", name_en: "Double Stone Slab", icon: "🪨", enabled: false, weight: 40, min: 4, max: 16 },
         { id: "minecraft:packed_ice", name_ru: "Плотный лёд", name_en: "Packed Ice", icon: "🧊", enabled: false, weight: 60, min: 4, max: 16 }
 
     ],
@@ -2317,7 +2386,7 @@ window.lootRegistry = {
         { id: "minecraft:detector_rail", name_ru: "Рельсы с датчиком", name_en: "Detector Rail", icon: "📟", enabled: false, weight: 25, min: 1, max: 4 },
         { id: "minecraft:activator_rail", name_ru: "Активирующие рельсы", name_en: "Activator Rail", icon: "⚙️", enabled: false, weight: 25, min: 1, max: 4 },
         { id: "minecraft:lever", name_ru: "Рычаг", name_en: "Lever", icon: "🕹️", enabled: false, weight: 50, min: 1, max: 4 },
-        { id: "minecraft:redstone_block", name_ru: "Редстоун блок", name_en: "Redstone Block", icon: "🟥", enabled: false, weight: 30, min: 1, max: 4 },
+        { id: "minecraft:redstone_block", name_ru: "Блок красной пыли", name_en: "Redstone Block", icon: "🟥", enabled: false, weight: 30, min: 1, max: 4 },
         { id: "minecraft:hopper", name_ru: "Воронка", name_en: "Hopper", icon: "🌪️", enabled: false, weight: 20, min: 1, max: 2 },
         { id: "minecraft:dropper", name_ru: "Выбрасыватель", name_en: "Dropper", icon: "📦", enabled: false, weight: 25, min: 1, max: 2 },
         { id: "minecraft:command_block", name_ru: "Командный блок", name_en: "Command Block", icon: "👾", enabled: false, weight: 1, min: 1, max: 1 },
@@ -2341,7 +2410,7 @@ window.lootRegistry = {
         { id: "minecraft:tnt_minecart", name_ru: "Вагонетка с динамитом", name_en: "TNT Minecart", icon: "🛒", enabled: false, weight: 20, min: 1, max: 1 },
         { id: "minecraft:hopper_minecart", name_ru: "Вагонетка с воронкой", name_en: "Hopper Minecart", icon: "🛒", enabled: false, weight: 25, min: 1, max: 1 },
         { id: "minecraft:command_block_minecart", name_ru: "Вагонетка с командным блоком", name_en: "Command Block Minecart", icon: "👾", enabled: false, weight: 1, min: 1, max: 1 },
-        { id: "minecraft:redstone_wire", name_ru: "Редстоуновая пыль (блок)", name_en: "Redstone Wire", icon: "🔴", enabled: false, weight: 50, min: 4, max: 16 },
+        { id: "minecraft:redstone", name_ru: "Красная пыль (редстоун)", name_en: "Redstone Wire", icon: "🔴", enabled: false, weight: 50, min: 4, max: 16 },
         { id: "minecraft:redstone_torch", name_ru: "Редстоуновый факел", name_en: "Redstone Torch", icon: "🕯️", enabled: false, weight: 45, min: 1, max: 4 },
         { id: "minecraft:tripwire_hook", name_ru: "Крюк (Натяжной датчик)", name_en: "Tripwire Hook", icon: "⚙️", enabled: false, weight: 50, min: 2, max: 4 }
 
@@ -2521,6 +2590,24 @@ window.lootRegistry = {
     ],
     equipment: [
         // Инструменты
+		        // Деревянные инструменты
+        { id: "minecraft:wooden_shovel", name_ru: "Деревянная лопата", name_en: "Wooden Shovel", icon: "🥄", enabled: false, weight: 65, min: 1, max: 1 },
+        { id: "minecraft:wooden_pickaxe", name_ru: "Деревянная кирка", name_en: "Wooden Pickaxe", icon: "⛏️", enabled: false, weight: 60, min: 1, max: 1 },
+        { id: "minecraft:wooden_axe", name_ru: "Деревянный топор", name_en: "Wooden Axe", icon: "🪓", enabled: false, weight: 60, min: 1, max: 1 },
+        { id: "minecraft:wooden_hoe", name_ru: "Деревянная мотыга", name_en: "Wooden Hoe", icon: "🧑‍🌾", enabled: false, weight: 65, min: 1, max: 1 },
+        // Каменные инструменты
+        { id: "minecraft:stone_shovel", name_ru: "Каменная лопата", name_en: "Stone Shovel", icon: "🥄", enabled: false, weight: 55, min: 1, max: 1 },
+        { id: "minecraft:stone_pickaxe", name_ru: "Каменная кирка", name_en: "Stone Pickaxe", icon: "⛏️", enabled: false, weight: 50, min: 1, max: 1 },
+        { id: "minecraft:stone_axe", name_ru: "Каменный топор", name_en: "Stone Axe", icon: "🪓", enabled: false, weight: 50, min: 1, max: 1 },
+        { id: "minecraft:stone_hoe", name_ru: "Каменная мотыга", name_en: "Stone Hoe", icon: "🧑‍🌾", enabled: false, weight: 55, min: 1, max: 1 },
+        // Недостающие железные, золотые и алмазные лопаты/топоры/мотыги
+        { id: "minecraft:iron_hoe", name_ru: "Железная мотыга", name_en: "Iron Hoe", icon: "🧑‍🌾", enabled: false, weight: 45, min: 1, max: 1 },
+        { id: "minecraft:golden_shovel", name_ru: "Золотая лопата", name_en: "Golden Shovel", icon: "🥄", enabled: false, weight: 25, min: 1, max: 1 },
+        { id: "minecraft:golden_axe", name_ru: "Золотой топор", name_en: "Golden Axe", icon: "🪓", enabled: false, weight: 20, min: 1, max: 1 },
+        { id: "minecraft:golden_hoe", name_ru: "Золотая мотыга", name_en: "Golden Hoe", icon: "🧑‍🌾", enabled: false, weight: 25, min: 1, max: 1 },
+        { id: "minecraft:diamond_shovel", name_ru: "Алмазная лопата", name_en: "Diamond Shovel", icon: "🥄", enabled: false, weight: 10, min: 1, max: 1 },
+        { id: "minecraft:diamond_hoe", name_ru: "Алмазная мотыга", name_en: "Diamond Hoe", icon: "🧑‍🌾", enabled: false, weight: 10, min: 1, max: 1 },
+
         { id: "minecraft:iron_shovel", name_ru: "Железная лопата", name_en: "Iron Shovel", icon: "🥄", enabled: false, weight: 40, min: 1, max: 1 },
         { id: "minecraft:iron_pickaxe", name_ru: "Железная кирка", name_en: "Iron Pickaxe", icon: "⛏️", enabled: false, weight: 35, min: 1, max: 1 },
         { id: "minecraft:iron_axe", name_ru: "Железный топор", name_en: "Iron Axe", icon: "🪓", enabled: false, weight: 35, min: 1, max: 1 },
@@ -2674,12 +2761,27 @@ window.lootRegistry = {
     // =========================================================================
 
 window.mcItemNames = Object.assign(window.mcItemNames || {}, {
+    "minecraft:wooden_shovel":  { ja: "木のシャベル", zh_sp: "木锹", zh_tr: "木鏟", ko: "나무 삽" },
+    "minecraft:wooden_pickaxe": { ja: "木のツルハシ", zh_sp: "木镐", zh_tr: "木鎬", ko: "나무 곡괭이" },
+    "minecraft:wooden_axe":     { ja: "木の斧", zh_sp: "木斧", zh_tr: "木斧", ko: "나무 도끼" },
+    "minecraft:wooden_hoe":     { ja: "木のクワ", zh_sp: "木锄", zh_tr: "木鋤", ko: "나무 괭이" },
+    "minecraft:stone_shovel":   { ja: "石のシャベル", zh_sp: "石锹", zh_tr: "石鏟", ko: "돌 삽" },
+    "minecraft:stone_pickaxe":  { ja: "石のツルハシ", zh_sp: "石镐", zh_tr: "石鎬", ko: "돌 곡괭이" },
+    "minecraft:stone_axe":      { ja: "石の斧", zh_sp: "石斧", zh_tr: "石斧", ko: "돌 도끼" },
+    "minecraft:stone_hoe":      { ja: "石のクワ", zh_sp: "石锄", zh_tr: "石鋤", ko: "돌 괭이" },
+    "minecraft:iron_hoe":       { ja: "鉄のクワ", zh_sp: "铁锄", zh_tr: "鐵鋤", ko: "철 괭이" },
+    "minecraft:golden_shovel":  { ja: "金のシャベル", zh_sp: "金锹", zh_tr: "金鏟", ko: "금 삽" },
+    "minecraft:golden_axe":     { ja: "金の斧", zh_sp: "金斧", zh_tr: "金斧", ko: "금 도끼" },
+    "minecraft:golden_hoe":     { ja: "金のクワ", zh_sp: "金锄", zh_tr: "金鋤", ko: "금 괭이" },
+    "minecraft:diamond_shovel": { ja: "ダイヤモンドのシャベル", zh_sp: "钻石锹", zh_tr: "鑽石鏟", ko: "다이아몬드 삽" },
+    "minecraft:diamond_hoe":    { ja: "ダイヤモンドのクワ", zh_sp: "钻石锄", zh_tr: "鑽石鋤", ko: "다이아몬드 괭이" },
+
     "minecraft:coal":         { ja: "石炭", zh_sp: "煤炭", zh_tr: "煤炭", ko: "석탄" },
     "minecraft:iron_ingot":   { ja: "鉄インゴット", zh_sp: "铁锭", zh_tr: "鐵錠", ko: "철 주괴" },
     "minecraft:gold_ingot":   { ja: "金インゴット", zh_sp: "金锭", zh_tr: "金錠", ko: "금 주괴" },
     "minecraft:diamond":      { ja: "ダイヤモンド", zh_sp: "钻石", zh_tr: "鑽石", ko: "다이아몬드" },
     "minecraft:emerald":      { ja: "エメラルド", zh_sp: "绿宝石", zh_tr: "綠寶石", ko: "에메랄드" },
-    "minecraft:lapis_lazuli": { ja: "ラピスラズリ", zh_sp: "青金石", zh_tr: "青金石", ko: "청금석" },
+    "minecraft:dye:4": { ja: "ラピスラズリ", zh_sp: "青金石", zh_tr: "青金石", ko: "청금석" },
     "minecraft:quartz":       { ja: "ネザークォーツ", zh_sp: "下界石英", zh_tr: "地獄石英", ko: "네더 석영" },
     "minecraft:coal_ore":     { ja: "石炭鉱石", zh_sp: "煤矿石", zh_tr: "煤礦", ko: "석탄 광석" },
     "minecraft:iron_ore":     { ja: "鉄鉱石", zh_sp: "铁矿石", zh_tr: "鐵礦", ko: "철 광석" },
@@ -2741,7 +2843,7 @@ window.mcItemNames = Object.assign(window.mcItemNames || {}, {
     "minecraft:concrete":               { ja: "コンクリート", zh_sp: "混凝土", zh_tr: "混凝土", ko: "콘크리트" },
     "minecraft:concrete_powder":        { ja: "コンクリートパウダー", zh_sp: "混凝土粉末", zh_tr: "混凝土粉末", ko: "콘크리트 가루" },
     "minecraft:crafting_table":         { ja: "作業台", zh_sp: "工作台", zh_tr: "工作台", ko: "제작대" },
-    "minecraft:double_stone_slab":      { ja: "二重の石ハーフブロック", zh_sp: "双层石台阶", zh_tr: "雙層石半磚", ko: "이중 돌 반 블록" },
+    "minecraft:stone_slab":      { ja: "二重の石ハーフブロック", zh_sp: "双层石台阶", zh_tr: "雙層石半磚", ko: "이중 돌 반 블록" },
     "minecraft:packed_ice":             { ja: "氷塊", zh_sp: "浮冰", zh_tr: "冰磚", ko: "꽁꽁 언 얼음" },
 
     "minecraft:dispenser":                     { ja: "ディスペンサー", zh_sp: "发射器", zh_tr: "發射器", ko: "발사기" },
@@ -2776,7 +2878,7 @@ window.mcItemNames = Object.assign(window.mcItemNames || {}, {
     "minecraft:tnt_minecart":                  { ja: "TNT付きトロッコ", zh_sp: "TNT矿车", zh_tr: "TNT礦車", ko: "TNT가 실린 광산 수레" },
     "minecraft:hopper_minecart":               { ja: "ホッパー付きトロッコ", zh_sp: "漏斗矿车", zh_tr: "漏斗礦車", ko: "호퍼가 실린 광산 수레" },
     "minecraft:command_block_minecart":        { ja: "コマンドブロック付きトロッコ", zh_sp: "命令方块矿车", zh_tr: "指令方塊礦車", ko: "명령 블록이 실린 광산 수레" },
-    "minecraft:redstone_wire":                 { ja: "レッドストーン", zh_sp: "红石粉", zh_tr: "紅石粉", ko: "레드스톤" },
+    "minecraft:redstone":                 { ja: "レッドストーン", zh_sp: "红石粉", zh_tr: "紅石粉", ko: "레드스톤" },
     "minecraft:redstone_torch":                { ja: "レッドストーントーチ", zh_sp: "红石火把", zh_tr: "紅石火把", ko: "레드스톤 횃불" },
     "minecraft:tripwire_hook":                 { ja: "トリップワイヤーフック", zh_sp: "绊线钩", zh_tr: "絆線鉤", ko: "철사 덫 갈고리" },
 
@@ -3069,7 +3171,180 @@ window.mcItemNames = Object.assign(window.mcItemNames || {}, {
     "minecraft:glowing":         { ja: "発光", zh_sp: "发光", zh_tr: "發光", ko: "발광" }
 });
 
+// =========================================================================
+// [ЛУНА 1.9+]: ДОПОЛНЕНИЕ БАЗЫ ДО 100% ВАНИЛЬНЫХ ПРЕДМЕТОВ 1.12.2 ИЗ ДАМПА
+// =========================================================================
+(function() {
+    if (!window.lootRegistry) return;
 
+    const addMany = (cat, items) => {
+        if (!Array.isArray(window.lootRegistry[cat])) window.lootRegistry[cat] = [];
+        items.forEach(it => {
+            if (!window.lootRegistry[cat].some(x => x.id === it.id && (x.damage || 0) === (it.damage || 0))) {
+                window.lootRegistry[cat].push(Object.assign({ enabled: false, weight: 40, min: 1, max: 4 }, it));
+            }
+        });
+    };
+
+    addMany('ores', [
+        { id: "minecraft:gold_nugget", name_ru: "Золотой самородок", name_en: "Gold Nugget", icon: "🪙", weight: 70, min: 4, max: 16 },
+        { id: "minecraft:prismarine_shard", name_ru: "Осколок призмарина", name_en: "Prismarine Shard", icon: "🔷", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:prismarine_crystals", name_ru: "Кристаллы призмарина", name_en: "Prismarine Crystals", icon: "💠", weight: 40, min: 2, max: 8 }
+    ]);
+
+    addMany('blocks', [
+        { id: "minecraft:quartz_stairs", name_ru: "Кварцевые ступени", name_en: "Quartz Stairs", icon: "🪜", weight: 40, min: 4, max: 16 },
+        { id: "minecraft:lit_pumpkin", name_ru: "Светильник Джека", name_en: "Jack o'Lantern", icon: "🎃", weight: 45, min: 1, max: 4 },
+        { id: "minecraft:snow_layer", name_ru: "Снег (слой)", name_en: "Snow Layer", icon: "❄️", weight: 50, min: 4, max: 16 }
+    ]);
+
+    addMany('equipment', [
+        { id: "minecraft:leather_leggings", name_ru: "Кожаные штаны", name_en: "Leather Leggings", icon: "👖", weight: 40, min: 1, max: 1 },
+        { id: "minecraft:leather_boots", name_ru: "Кожаные ботинки", name_en: "Leather Boots", icon: "🥾", weight: 45, min: 1, max: 1 },
+        { id: "minecraft:chainmail_helmet", name_ru: "Кольчужный шлем", name_en: "Chainmail Helmet", icon: "🪖", weight: 20, min: 1, max: 1 },
+        { id: "minecraft:chainmail_leggings", name_ru: "Кольчужные поножи", name_en: "Chainmail Leggings", icon: "👖", weight: 20, min: 1, max: 1 },
+        { id: "minecraft:chainmail_boots", name_ru: "Кольчужные ботинки", name_en: "Chainmail Boots", icon: "🥾", weight: 20, min: 1, max: 1 },
+        { id: "minecraft:iron_helmet", name_ru: "Железный шлем", name_en: "Iron Helmet", icon: "🪖", weight: 30, min: 1, max: 1 },
+        { id: "minecraft:iron_leggings", name_ru: "Железные поножи", name_en: "Iron Leggings", icon: "👖", weight: 25, min: 1, max: 1 },
+        { id: "minecraft:iron_boots", name_ru: "Железные ботинки", name_en: "Iron Boots", icon: "🥾", weight: 30, min: 1, max: 1 },
+        { id: "minecraft:golden_helmet", name_ru: "Золотой шлем", name_en: "Golden Helmet", icon: "🪖", weight: 20, min: 1, max: 1 },
+        { id: "minecraft:golden_leggings", name_ru: "Золотые поножи", name_en: "Golden Leggings", icon: "👖", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:diamond_helmet", name_ru: "Алмазный шлем", name_en: "Diamond Helmet", icon: "🪖", weight: 8, min: 1, max: 1 },
+        { id: "minecraft:diamond_leggings", name_ru: "Алмазные поножи", name_en: "Diamond Leggings", icon: "👖", weight: 5, min: 1, max: 1 },
+        { id: "minecraft:diamond_boots", name_ru: "Алмазные ботинки", name_en: "Diamond Boots", icon: "🥾", weight: 8, min: 1, max: 1 },
+        { id: "minecraft:spectral_arrow", name_ru: "Спектральная стрела", name_en: "Spectral Arrow", icon: "🏹", weight: 35, min: 4, max: 16 },
+        { id: "minecraft:compass", name_ru: "Компас", name_en: "Compass", icon: "🧭", weight: 35, min: 1, max: 1 },
+        { id: "minecraft:clock", name_ru: "Часы", name_en: "Clock", icon: "🕰️", weight: 35, min: 1, max: 1 },
+        { id: "minecraft:map", name_ru: "Пустая карта", name_en: "Empty Map", icon: "🗺️", weight: 35, min: 1, max: 2 }
+    ]);
+
+    addMany('exotic', [
+        { id: "minecraft:elytra", name_ru: "Элитры", name_en: "Elytra", icon: "🪶", weight: 5, min: 1, max: 1 },
+        { id: "minecraft:totem_of_undying", name_ru: "Тотем бессмертия", name_en: "Totem of Undying", icon: "🛡️", weight: 10, min: 1, max: 1 },
+        { id: "minecraft:nether_star", name_ru: "Звезда Нижнего мира", name_en: "Nether Star", icon: "⭐", weight: 4, min: 1, max: 1 },
+        { id: "minecraft:end_crystal", name_ru: "Кристалл Энда", name_en: "End Crystal", icon: "🔮", weight: 12, min: 1, max: 2 },
+        { id: "minecraft:shulker_shell", name_ru: "Панцирь шалкера", name_en: "Shulker Shell", icon: "🐚", weight: 20, min: 1, max: 2 },
+        { id: "minecraft:ender_pearl", name_ru: "Жемчуг Эндера", name_en: "Ender Pearl", icon: "🔮", weight: 45, min: 1, max: 4 },
+        { id: "minecraft:ender_eye", name_ru: "Око Эндера", name_en: "Eye of Ender", icon: "👁️", weight: 30, min: 1, max: 3 },
+        { id: "minecraft:blaze_rod", name_ru: "Огненный стержень", name_en: "Blaze Rod", icon: "🔥", weight: 35, min: 1, max: 4 },
+        { id: "minecraft:ghast_tear", name_ru: "Слеза гаста", name_en: "Ghast Tear", icon: "💧", weight: 25, min: 1, max: 2 }
+    ]);
+
+    addMany('food_and_alchemy', [
+        { id: "minecraft:bowl", name_ru: "Миска", name_en: "Bowl", icon: "🥣", weight: 60, min: 1, max: 4 },
+        { id: "minecraft:poisonous_potato", name_ru: "Ядовитый картофель", name_en: "Poisonous Potato", icon: "🥔", weight: 30, min: 1, max: 3 },
+        { id: "minecraft:rotten_flesh", name_ru: "Гнилая плоть", name_en: "Rotten Flesh", icon: "🧟", weight: 65, min: 2, max: 8 },
+        { id: "minecraft:slime_ball", name_ru: "Сгусток слизи", name_en: "Slimeball", icon: "🟢", weight: 45, min: 1, max: 4 },
+        { id: "minecraft:feather", name_ru: "Перо", name_en: "Feather", icon: "🪶", weight: 60, min: 2, max: 8 },
+        { id: "minecraft:gunpowder", name_ru: "Порох", name_en: "Gunpowder", icon: "💥", weight: 55, min: 2, max: 8 },
+        { id: "minecraft:leather", name_ru: "Кожа", name_en: "Leather", icon: "🟫", weight: 60, min: 2, max: 8 },
+        { id: "minecraft:rabbit_foot", name_ru: "Кроличья лапка", name_en: "Rabbit's Foot", icon: "🐾", weight: 25, min: 1, max: 2 },
+        { id: "minecraft:rabbit_hide", name_ru: "Кроличья шкурка", name_en: "Rabbit Hide", icon: "🟫", weight: 45, min: 1, max: 4 },
+        { id: "minecraft:fire_charge", name_ru: "Огненный заряд", name_en: "Fire Charge", icon: "🔥", weight: 35, min: 1, max: 3 }
+    ]);
+
+    addMany('music_and_modded', [
+        { id: "minecraft:record_chirp", name_ru: "Музыкальная пластинка (chirp)", name_en: "Music Disc (chirp)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:record_far", name_ru: "Музыкальная пластинка (far)", name_en: "Music Disc (far)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:record_mall", name_ru: "Музыкальная пластинка (mall)", name_en: "Music Disc (mall)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:record_mellohi", name_ru: "Музыкальная пластинка (mellohi)", name_en: "Music Disc (mellohi)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:record_stal", name_ru: "Музыкальная пластинка (stal)", name_en: "Music Disc (stal)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:record_strad", name_ru: "Музыкальная пластинка (strad)", name_en: "Music Disc (strad)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:record_ward", name_ru: "Музыкальная пластинка (ward)", name_en: "Music Disc (ward)", icon: "💿", weight: 15, min: 1, max: 1 },
+        { id: "minecraft:paper", name_ru: "Бумага", name_en: "Paper", icon: "📄", weight: 65, min: 4, max: 16 },
+        { id: "minecraft:book", name_ru: "Книга", name_en: "Book", icon: "📖", weight: 50, min: 1, max: 4 },
+        { id: "minecraft:writable_book", name_ru: "Книга с пером", name_en: "Book and Quill", icon: "✍️", weight: 35, min: 1, max: 1 },
+        { id: "minecraft:skull", name_ru: "Череп / Голова", name_en: "Mob Head", icon: "💀", weight: 15, min: 1, max: 1 }
+    ]);
+
+    addMany('decor', [
+        { id: "minecraft:dye", damage: 0,  name_ru: "Чернильный мешок (Чёрный краситель)", name_en: "Ink Sac", icon: "🖤", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 1,  name_ru: "Красный краситель", name_en: "Rose Red", icon: "🌹", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 2,  name_ru: "Зелёный краситель", name_en: "Cactus Green", icon: "🌵", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 4,  name_ru: "Лазурит (Синий краситель)", name_en: "Lapis Lazuli", icon: "🔷", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 5,  name_ru: "Фиолетовый краситель", name_en: "Purple Dye", icon: "🟣", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 6,  name_ru: "Бирюзовый краситель", name_en: "Cyan Dye", icon: "🩵", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 7,  name_ru: "Светло-серый краситель", name_en: "Light Gray Dye", icon: "🩶", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 8,  name_ru: "Серый краситель", name_en: "Gray Dye", icon: "🔘", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 9,  name_ru: "Розовый краситель", name_en: "Pink Dye", icon: "🌸", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 10, name_ru: "Лаймовый краситель", name_en: "Lime Dye", icon: "🟢", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 11, name_ru: "Жёлтый краситель", name_en: "Dandelion Yellow", icon: "🌼", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 12, name_ru: "Голубой краситель", name_en: "Light Blue Dye", icon: "💎", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 13, name_ru: "Пурпурный краситель", name_en: "Magenta Dye", icon: "🟪", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 14, name_ru: "Оранжевый краситель", name_en: "Orange Dye", icon: "🟠", weight: 45, min: 2, max: 8 },
+        { id: "minecraft:dye", damage: 15, name_ru: "Костная мука (Белый краситель)", name_en: "Bone Meal", icon: "🦴", weight: 55, min: 4, max: 16 }
+    ]);
+
+    window.mcItemNames = Object.assign(window.mcItemNames || {}, {
+        "minecraft:gold_nugget":         { ja: "金塊", zh_sp: "金粒", zh_tr: "金粒", ko: "금 조각" },
+        "minecraft:prismarine_shard":    { ja: "プリズマリンクリスタルのかけら", zh_sp: "海晶碎片", zh_tr: "海磷碎片", ko: "프리즈머린 조각" },
+        "minecraft:prismarine_crystals": { ja: "プリズマリンクリスタル", zh_sp: "海晶砂粒", zh_tr: "海磷晶體", ko: "프리즈머린 수정" },
+        "minecraft:quartz_stairs":       { ja: "クォーツの階段", zh_sp: "石英楼梯", zh_tr: "石英階梯", ko: "석영 계단" },
+        "minecraft:lit_pumpkin":         { ja: "ジャック・オ・ランタン", zh_sp: "南瓜灯", zh_tr: "南瓜燈", ko: "잭 오 랜턴" },
+        "minecraft:snow_layer":          { ja: "雪", zh_sp: "顶层雪", zh_tr: "雪", ko: "눈" },
+        "minecraft:leather_leggings":    { ja: "革のズボン", zh_sp: "皮革裤子", zh_tr: "皮革褲子", ko: "가죽 바지" },
+        "minecraft:leather_boots":       { ja: "革のブーツ", zh_sp: "皮革靴子", zh_tr: "皮革靴子", ko: "가죽 부츠" },
+        "minecraft:chainmail_helmet":    { ja: "チェーンのヘルメット", zh_sp: "锁链头盔", zh_tr: "鎖鏈頭盔", ko: "사슬 투구" },
+        "minecraft:chainmail_leggings":  { ja: "チェーンのレギンス", zh_sp: "锁链护腿", zh_tr: "鎖鏈護腿", ko: "사슬 레깅스" },
+        "minecraft:chainmail_boots":     { ja: "チェーンのブーツ", zh_sp: "锁链靴子", zh_tr: "鎖鏈靴子", ko: "사슬 부츠" },
+        "minecraft:iron_helmet":         { ja: "鉄のヘルメット", zh_sp: "铁头盔", zh_tr: "鐵頭盔", ko: "철 투구" },
+        "minecraft:iron_leggings":       { ja: "鉄のレギンス", zh_sp: "铁护腿", zh_tr: "鐵護腿", ko: "철 레깅스" },
+        "minecraft:iron_boots":          { ja: "鉄のブーツ", zh_sp: "铁靴子", zh_tr: "鐵靴子", ko: "철 부츠" },
+        "minecraft:golden_helmet":       { ja: "金のヘルメット", zh_sp: "金头盔", zh_tr: "金頭盔", ko: "금 투구" },
+        "minecraft:golden_leggings":     { ja: "金のレギンス", zh_sp: "金护腿", zh_tr: "金護腿", ko: "금 레깅스" },
+        "minecraft:diamond_helmet":      { ja: "ダイヤモンドのヘルメット", zh_sp: "钻石头盔", zh_tr: "鑽石頭盔", ko: "다이아몬드 투구" },
+        "minecraft:diamond_leggings":    { ja: "ダイヤモンドのレギンス", zh_sp: "钻石护腿", zh_tr: "鑽石護腿", ko: "다이아몬드 레깅스" },
+		"minecraft:diamond_boots":       { ja: "ダイヤモンドのブーツ", zh_sp: "钻石靴子", zh_tr: "鑽石靴子", ko: "다이아몬드 부츠" },
+		"minecraft:spectral_arrow":      { ja: "光の矢", zh_sp: "光灵箭", zh_tr: "追跡之箭", ko: "분광 화살" },
+		"minecraft:compass":             { ja: "コンパス", zh_sp: "指南针", zh_tr: "指南針", ko: "나침반" },
+		"minecraft:clock":               { ja: "時計", zh_sp: "时钟", zh_tr: "時鐘", ko: "시계" },
+		"minecraft:map":                 { ja: "白紙の地図", zh_sp: "空地图", zh_tr: "空地圖", ko: "빈 지도" },
+		"minecraft:elytra":              { ja: "エリトラ", zh_sp: "鞘翅", zh_tr: "鞘翅", ko: "겉날개" },
+		"minecraft:totem_of_undying":    { ja: "不死のトーテム", zh_sp: "不死图腾", zh_tr: "不死圖騰", ko: "불사의 토템" },
+		"minecraft:nether_star":         { ja: "ネザースター", zh_sp: "下界之星", zh_tr: "地獄之星", ko: "네더의 별" },
+		"minecraft:end_crystal":         { ja: "エンドクリスタル", zh_sp: "末地水晶", zh_tr: "終界水晶", ko: "엔드 수정" },
+		"minecraft:shulker_shell":       { ja: "シュルカーの殻", zh_sp: "潜影壳", zh_tr: "界伏殼", ko: "셜커 껍데기" },
+		"minecraft:ender_pearl":         { ja: "エンダーパール", zh_sp: "末影珍珠", zh_tr: "終界珍珠", ko: "엔더 진주" },
+		"minecraft:ender_eye":           { ja: "エンダーアイ", zh_sp: "末影之眼", zh_tr: "終界之眼", ko: "엔더의 눈" },
+		"minecraft:blaze_rod":           { ja: "ブレイズロッド", zh_sp: "烈焰棒", zh_tr: "烈焰桿", ko: "블레이즈 막대기" },
+		"minecraft:ghast_tear":          { ja: "ガストの涙", zh_sp: "恶魂之泪", zh_tr: "地獄幽靈之淚", ko: "가스트의 눈물" },
+		"minecraft:bowl":                { ja: "ボウル", zh_sp: "碗", zh_tr: "碗", ko: "그릇" },
+		"minecraft:poisonous_potato":    { ja: "青くなったジャガイモ", zh_sp: "毒马铃薯", zh_tr: "毒馬鈴薯", ko: "독이 있는 감자" },
+		"minecraft:rotten_flesh":        { ja: "腐った肉", zh_sp: "腐肉", zh_tr: "腐肉", ko: "썩은 살점" },
+		"minecraft:slime_ball":          { ja: "スライムボール", zh_sp: "粘液球", zh_tr: "史萊姆球", ko: "슬라임볼" },
+		"minecraft:feather":             { ja: "羽根", zh_sp: "羽毛", zh_tr: "羽毛", ko: "깃털" },
+		"minecraft:gunpowder":           { ja: "火薬", zh_sp: "火药", zh_tr: "火藥", ko: "화약" },
+		"minecraft:leather":             { ja: "革", zh_sp: "皮革", zh_tr: "皮革", ko: "가죽" },
+		"minecraft:rabbit_foot":         { ja: "ウサギの足", zh_sp: "兔子脚", zh_tr: "兔子腳", ko: "토끼발" },
+		"minecraft:rabbit_hide":         { ja: "ウサギの皮", zh_sp: "兔子皮", zh_tr: "兔子皮", ko: "토끼 가죽" },
+		"minecraft:fire_charge":         { ja: "ファイヤーチャージ", zh_sp: "火焰弹", zh_tr: "火焰彈", ko: "화염구" },
+		"minecraft:record_chirp":        { ja: "レコード (chirp)", zh_sp: "音乐唱片 (chirp)", zh_tr: "唱片 (chirp)", ko: "음반 (chirp)" },
+		"minecraft:record_far":          { ja: "レコード (far)", zh_sp: "音乐唱片 (far)", zh_tr: "唱片 (far)", ko: "음반 (far)" },
+		"minecraft:record_mall":         { ja: "レコード (mall)", zh_sp: "音乐唱片 (mall)", zh_tr: "唱片 (mall)", ko: "음반 (mall)" },
+		"minecraft:record_mellohi":      { ja: "レコード (mellohi)", zh_sp: "音乐唱片 (mellohi)", zh_tr: "唱片 (mellohi)", ko: "음반 (mellohi)" },
+		"minecraft:record_stal":         { ja: "レコード (stal)", zh_sp: "音乐唱片 (stal)", zh_tr: "唱片 (stal)", ko: "음반 (stal)" },
+		"minecraft:record_strad":        { ja: "レコード (strad)", zh_sp: "音乐唱片 (strad)", zh_tr: "唱片 (strad)", ko: "음반 (strad)" },
+		"minecraft:record_ward":         { ja: "レコード (ward)", zh_sp: "音乐唱片 (ward)", zh_tr: "唱片 (ward)", ko: "음반 (ward)" },
+		"minecraft:paper":               { ja: "紙", zh_sp: "纸", zh_tr: "紙", ko: "종이" },
+		"minecraft:book":                { ja: "本", zh_sp: "书", zh_tr: "書", ko: "책" },
+		"minecraft:writable_book":       { ja: "本と羽根ペン", zh_sp: "书与笔", zh_tr: "書和羽毛筆", ko: "책과 깃펜" },
+		"minecraft:skull":               { ja: "モブの頭", zh_sp: "生物头颅", zh_tr: "生物頭顱", ko: "몹 머리" },
+		"minecraft:dye:0":  { ja: "イカスミ", zh_sp: "墨囊", zh_tr: "墨囊", ko: "먹물 주머니" },
+        "minecraft:dye:1":  { ja: "赤色の染料", zh_sp: "玫瑰红", zh_tr: "玫瑰紅", ko: "빨간색 염료" },
+        "minecraft:dye:2":  { ja: "緑色の染料", zh_sp: "仙人掌绿", zh_tr: "仙人掌綠", ko: "초록색 염료" },
+        "minecraft:dye:5":  { ja: "紫色の染料", zh_sp: "紫色染料", zh_tr: "紫色染料", ko: "보라색 염료" },
+        "minecraft:dye:6":  { ja: "青緑色の染料", zh_sp: "青色染料", zh_tr: "青色染料", ko: "청록색 염료" },
+        "minecraft:dye:7":  { ja: "薄灰色の染料", zh_sp: "淡灰色染料", zh_tr: "淺灰色染料", ko: "회백색 염료" },
+        "minecraft:dye:8":  { ja: "灰色の染料", zh_sp: "灰色染料", zh_tr: "灰色染料", ko: "회색 염료" },
+        "minecraft:dye:9":  { ja: "桃色の染料", zh_sp: "粉红色染料", zh_tr: "粉紅色染料", ko: "분홍색 염료" },
+        "minecraft:dye:10": { ja: "黄緑色の染料", zh_sp: "黄绿色染料", zh_tr: "淺綠色染料", ko: "연두색 염료" },
+        "minecraft:dye:11": { ja: "黄色の染料", zh_sp: "蒲公英黄", zh_tr: "蒲公英黃", ko: "노란색 염료" },
+        "minecraft:dye:12": { ja: "空色の染料", zh_sp: "淡蓝色染料", zh_tr: "淺藍色染料", ko: "하늘색 염료" },
+        "minecraft:dye:13": { ja: "赤紫色の染料", zh_sp: "品红色染料", zh_tr: "洋紅色染料", ko: "자홍색 염료" },
+        "minecraft:dye:14": { ja: "橙色の染料", zh_sp: "橙色染料", zh_tr: "橙色染料", ko: "주황색 염료" },
+        "minecraft:dye:15": { ja: "骨粉", zh_sp: "骨粉", zh_tr: "骨粉", ko: "뼛가루" },
+		});
+		})();
     // =========================================================================
     // БРОНЕБОЙНАЯ АВТОЗАГРУЗКА КАСТОМИЗАЦИИ (ИСПРАВЛЕНА И ОБЪЕДИНЕНА)
     // =========================================================================
@@ -3251,7 +3526,7 @@ window.applyThemeStyles = function() {
         }
 
         /* Поля ввода и выпадающие списки */
-        input[type="text"], select {
+        input[type="text"], #qTargetCount, select {
             background-color: ${hexToRgba(c.card || c.bg, 0.95)} !important;
             color: ${c.text} !important;
             border-color: ${c.border} !important;
@@ -3393,7 +3668,7 @@ window.resetThemeToDefault = function() {
 };
 
 // =========================================================================
-// ОТКРЫТИЕ ПАНЕЛИ НАСТРОЕК ДЛЯ КАТЕГОРИИ
+// ОТКРЫТИЕ ПАНЕЛИ НАСТРОЕК ДЛЯ КАТЕГОРИИ ЛУНА 1.9
 // =========================================================================
 function openSettings(type, element, themeKey) {
     currentType = type;
@@ -3405,55 +3680,41 @@ function openSettings(type, element, themeKey) {
     document.getElementById('actionTitle').innerText = lng[currentLang][themeKey];
     
     const targetSelect = document.getElementById('qTarget');
-    targetSelect.innerHTML = String();
+    targetSelect.innerHTML = '';
     
-    let labelText = lng[currentLang].qTargetLabel;
-    document.getElementById('targetLabel').innerText = labelText;
+    const searchInp = document.getElementById('qTargetSearch');
+    if (searchInp) searchInp.value = '';
+    
+    document.getElementById('targetLabel').innerText = lng[currentLang].qTargetLabel;
 
-    if (db[type]) {
+    if (typeof window.getCategoryItemsPool === "function") {
+        const pool = window.getCategoryItemsPool(type);
+        pool.forEach(item => {
+            let opt = document.createElement('option');
+            opt.value = item.id;
+            opt.setAttribute('data-tasktype', item.type);
+            opt.innerText = item.localizedName;
+            targetSelect.appendChild(opt);
+        });
+    } else if (db[type]) {
         db[type].forEach(item => {
             let opt = document.createElement('option');
             opt.value = item.id;
             opt.setAttribute('data-tasktype', item.type);
-            
-            let label = "";
-            if (typeof window.getDbItemName === "function") {
-                label = window.getDbItemName(item);
-            }
-            if (!label) {
-                label = item.name || item.id;
-            }
-            opt.innerText = label;
-            
+            opt.innerText = item.name || item.id;
             targetSelect.appendChild(opt);
         });
     }
 
-    
-    // МУЛЬТИЯЗЫЧНЫЙ СПИСОК КОЛИЧЕСТВА
-    const countSelect = document.getElementById('qTargetCount');
-    const t = lng[currentLang];
-    if (countSelect) {
-        if (type === 'player_stats') {
-            countSelect.innerHTML = `
-                <option value="10">${t.countOpt10_stat}</option>
-                <option value="100" selected>${t.countOpt100_stat}</option>
-                <option value="500">${t.countOpt500_stat}</option>
-                <option value="1000">${t.countOpt1000_stat}</option>
-            `;
-        } else {
-            countSelect.innerHTML = `
-                <option value="1">${t.countOpt1}</option>
-                <option value="10">${t.countOpt10}</option>
-                <option value="50">${t.countOpt50}</option>
-                <option value="100" selected>${t.countOpt100}</option>
-            `;
-        }
+    const countInput = document.getElementById('qTargetCount');
+    if (countInput) {
+        if (type === 'player_stats') countInput.value = 100;
+        else if (type === 'gear' || type === 'tools' || type === 'kill' || type === 'animals') countInput.value = 1;
+        else countInput.value = 16;
     }
     
     document.getElementById('settingsPanel').style.display = 'block';
 }
-
 
 
 // =========================================================================
@@ -3487,126 +3748,80 @@ function updateRewardsSelect() {
     const prevValue = rewardSelect.value;
     rewardSelect.innerHTML = '';
 
-    const rewardsData = [
-        {
-            value: 'minecraft:cooked_beef',
-            ru: '🥩 Жареная говядина (Cooked Beef)',
-            en: '🥩 Cooked Beef',
-            ja: '🥩 ステーキ (Cooked Beef)',
-            zh_sp: '🥩 牛排 (Cooked Beef)',
-            zh_tr: '🥩 牛排 (Cooked Beef)',
-            ko: '🥩 익힌 소고기 (Cooked Beef)'
-        },
-        {
-            value: 'minecraft:experience_bottle',
-            ru: '🧪 Пузырёк опыта (XP Bottle)',
-            en: '🧪 Bottle o\' Enchanting (XP Bottle)',
-            ja: '🧪 エンチャントの瓶 (XP Bottle)',
-            zh_sp: '🧪 附魔之瓶 (XP Bottle)',
-            zh_tr: '🧪 附魔之瓶 (XP Bottle)',
-            ko: '🧪 경험치 병 (XP Bottle)'
-        },
-        {
-            value: 'minecraft:iron_ingot',
-            ru: '🪙 Железный слиток (Iron Ingot)',
-            en: '🪙 Iron Ingot',
-            ja: '🪙 鉄インゴット (Iron Ingot)',
-            zh_sp: '🪙 铁锭 (Iron Ingot)',
-            zh_tr: '🪙 鐵錠 (Iron Ingot)',
-            ko: '🪙 철 주괴 (Iron Ingot)'
-        },
-        {
-            value: 'minecraft:gold_ingot',
-            ru: '👑 Золотой слиток (Gold Ingot)',
-            en: '👑 Gold Ingot',
-            ja: '👑 金インゴット (Gold Ingot)',
-            zh_sp: '👑 金锭 (Gold Ingot)',
-            zh_tr: '👑 金錠 (Gold Ingot)',
-            ko: '👑 금 주괴 (Gold Ingot)'
-        },
-        {
-            value: 'minecraft:emerald',
-            ru: '🟢 Изумруд (Emerald)',
-            en: '🟢 Emerald',
-            ja: '🟢 エメラルド (Emerald)',
-            zh_sp: '🟢 绿宝石 (Emerald)',
-            zh_tr: '🟢 綠寶石 (Emerald)',
-            ko: '🟢 에메랄드 (Emerald)'
-        },
-        {
-            value: 'minecraft:diamond',
-            ru: '💎 Алмаз (Diamond)',
-            en: '💎 Diamond',
-            ja: '💎 ダイヤモンド (Diamond)',
-            zh_sp: '💎 钻石 (Diamond)',
-            zh_tr: '💎 鑽石 (Diamond)',
-            ko: '💎 다이아몬드 (Diamond)'
-        },
-        {
-            value: 'minecraft:iron_block',
-            ru: '🧱 Железный блок (Iron Block)',
-            en: '🧱 Block of Iron',
-            ja: '🧱 鉄ブロック (Iron Block)',
-            zh_sp: '🧱 铁块 (Iron Block)',
-            zh_tr: '🧱 鐵方塊 (Iron Block)',
-            ko: '🧱 철 블록 (Iron Block)'
-        },
-        {
-            value: 'minecraft:gold_block',
-            ru: '📦 Золотой блок (Gold Block)',
-            en: '📦 Block of Gold',
-            ja: '📦 金ブロック (Gold Block)',
-            zh_sp: '📦 金块 (Gold Block)',
-            zh_tr: '📦 金方塊 (Gold Block)',
-            ko: '📦 금 블록 (Gold Block)'
-        },
-        {
-            value: 'minecraft:golden_apple',
-            ru: '🍎 Зачарованное золотое яблоко (Enchanted Apple)',
-            en: '🍎 Enchanted Golden Apple',
-            ja: '🍎 エンチャントされた金のリンゴ (Enchanted Apple)',
-            zh_sp: '🍎 附魔金苹果 (Enchanted Apple)',
-            zh_tr: '🍎 附魔金蘋果 (Enchanted Apple)',
-            ko: '🍎 마법이 부여된 황금 사과 (Enchanted Apple)'
-        },
-        {
-            value: 'minecraft:emerald_block',
-            ru: '💎 Изумрудный блок (Emerald Block)',
-            en: '💎 Block of Emerald',
-            ja: '💎 エメラルドブロック (Emerald Block)',
-            zh_sp: '💎 绿宝石块 (Emerald Block)',
-            zh_tr: '💎 綠寶石方塊 (Emerald Block)',
-            ko: '💎 에메랄드 블록 (Emerald Block)'
-        },
-        {
-            value: 'custom_lootcrate',
-            ru: '🎁 Эпический сундук Юпитера (Loot Box)',
-            en: '🎁 Epic Jupiter Crate (Loot Box)',
-            ja: '🎁 エピック木星ルートボックス (Loot Box)',
-            zh_sp: '🎁 史诗木星战利品箱 (Loot Box)',
-            zh_tr: '🎁 史詩木星戰利品箱 (Loot Box)',
-            ko: '🎁 에픽 목성 전리품 상자 (Loot Box)'
-        },
-        {
-            value: 'minecraft:totem_of_undying',
-            ru: '🛡️ Тотем бессмертия (Totem of Undying)',
-            en: '🛡️ Totem of Undying',
-            ja: '🛡️ 不死のトーテム (Totem of Undying)',
-            zh_sp: '🛡️ 不死图腾 (Totem of Undying)',
-            zh_tr: '🛡️ 不死圖騰 (Totem of Undying)',
-            ko: '🛡️ 불사의 토템 (Totem of Undying)'
-        }
-    ];
+    const catLabels = {
+        special:          { ru: "⭐ Особые награды", en: "⭐ Special Rewards", ja: "⭐ 特別報酬", zh_sp: "⭐ 特殊奖励", zh_tr: "⭐ 特殊獎勵", ko: "⭐ 특별 보상" },
+        ores:             { ru: "💎 Руды и слитки", en: "💎 Ores & Ingots", ja: "💎 鉱石・インゴット", zh_sp: "💎 矿石与锭", zh_tr: "💎 礦石與錠", ko: "💎 광석 및 주괴" },
+        blocks:           { ru: "🧱 Строительные блоки", en: "🧱 Building Blocks", ja: "🧱 建築ブロック", zh_sp: "🧱 建筑方块", zh_tr: "🧱 建築方塊", ko: "🧱 건축 블록" },
+        redstone:         { ru: "⚙️ Механизмы и редстоун", en: "⚙️ Redstone & Tech", ja: "⚙️ レッドストーン", zh_sp: "⚙️ 红石与机械", zh_tr: "⚙️ 紅石與機械", ko: "⚙️ 레드스톤 및 장치" },
+        plants:           { ru: "🌿 Растения и ферма", en: "🌿 Plants & Farming", ja: "🌿 植物・農業", zh_sp: "🌿 植物与农业", zh_tr: "🌿 植物與農業", ko: "🌿 식물 및 농작물" },
+        exotic:           { ru: "🔮 Экзотика и призыв", en: "🔮 Exotic & Spawn Eggs", ja: "🔮 レア・スポーン", zh_sp: "🔮 稀有与刷怪蛋", zh_tr: "🔮 稀有與生怪蛋", ko: "🔮 희귀 아이템" },
+        decor:            { ru: "🛋️ Декор и мебель", en: "🛋️ Decor & Furniture", ja: "🛋️ 装飾・家具", zh_sp: "🛋️ 装饰与家具", zh_tr: "🛋️ 裝飾與家具", ko: "🛋️ 장식 및 가구" },
+        equipment:        { ru: "⚔️ Броня, оружие и инструменты", en: "⚔️ Gear & Tools", ja: "⚔️ 装備・ツール", zh_sp: "⚔️ 装备与工具", zh_tr: "⚔️ 裝備與工具", ko: "⚔️ 장비 및 도구" },
+        food_and_alchemy: { ru: "🧪 Еда и алхимия", en: "🧪 Food & Alchemy", ja: "🧪 食料・錬金術", zh_sp: "🧪 食物与炼金", zh_tr: "🧪 食物與煉金", ko: "🧪 음식 및 연금술" },
+        music_and_modded: { ru: "💿 Пластинки и прочее", en: "💿 Music Discs & Misc", ja: "💿 レコード・その他", zh_sp: "💿 唱片与其他", zh_tr: "💿 唱片與其他", ko: "💿 음반 및 기타" }
+    };
 
-    rewardsData.forEach(reward => {
-        const option = document.createElement('option');
-        option.value = reward.value;
-        option.text = reward[currentLang] || reward.en;
-        rewardSelect.appendChild(option);
-    });
+    const getCatTitle = (key) => (catLabels[key] && (catLabels[key][currentLang] || catLabels[key].en)) || key;
+
+    // 1. Особая группа: Лутбокс и Пузырёк опыта
+    const specialGroup = document.createElement('optgroup');
+    specialGroup.label = getCatTitle('special');
+
+    const crateOpt = document.createElement('option');
+    crateOpt.value = 'custom_lootcrate';
+    crateOpt.text = (lng[currentLang] && lng[currentLang].reward_lootcrate) || '🎁 Loot Crate';
+    specialGroup.appendChild(crateOpt);
+
+    const xpOpt = document.createElement('option');
+    xpOpt.value = 'minecraft:experience_bottle';
+    xpOpt.text = (lng[currentLang] && lng[currentLang].reward_exp) || '🧪 Experience Bottle';
+    specialGroup.appendChild(xpOpt);
+
+    rewardSelect.appendChild(specialGroup);
+
+    // 2. Подтягиваем все предметы из window.lootRegistry
+    if (window.lootRegistry) {
+        const skipCats = ['beneficial', 'harmful', 'neutral'];
+        for (const catKey in window.lootRegistry) {
+            if (skipCats.includes(catKey) || !Array.isArray(window.lootRegistry[catKey])) continue;
+
+            const group = document.createElement('optgroup');
+            group.label = getCatTitle(catKey);
+
+            window.lootRegistry[catKey].forEach(item => {
+	                if (item.nbt || [
+                    'minecraft:bedrock', 'minecraft:barrier', 'minecraft:command_block',
+                    'minecraft:repeating_command_block', 'minecraft:chain_command_block',
+                    'minecraft:command_block_minecart', 'minecraft:structure_block',
+                    'minecraft:structure_void', 'minecraft:mob_spawner', 'minecraft:end_portal_frame',
+                    'minecraft:stone_slab', 'minecraft:redstone', 'minecraft:chorus_plant',
+                    'minecraft:knowledge_book'
+                ].includes(item.id)) return;
+
+                // Пропускаем предметы со сложным NBT (зелья/яйца призыва), если в ручной награде используется чистый id
+                if (item.nbt) return;
+
+                const fullVal = item.damage ? `${item.id}:${item.damage}` : item.id;
+                const extraNames = window.mcItemNames && (window.mcItemNames[fullVal] || window.mcItemNames[item.id]);
+                const localizedName = (currentLang === 'ru')
+                    ? item.name_ru
+                    : ((extraNames && extraNames[currentLang]) || item.name_en);
+
+                const opt = document.createElement('option');
+                opt.value = fullVal;
+                opt.text = `${item.icon || '📦'} ${localizedName}`;
+                group.appendChild(opt);
+            });
+
+            if (group.children.length > 0) {
+                rewardSelect.appendChild(group);
+            }
+        }
+    }
 
     if (prevValue) rewardSelect.value = prevValue;
 }
+
 
 // =========================================================================
 // ДИНАМИЧЕСКИЙ ПОЛЗУНОК СЛОЖНОСТИ (UT99 STYLE)
@@ -3869,7 +4084,7 @@ const lng = {
 		task_build: "Собрать", 
         task_tools: "Создать", 
 		task_stats: "Выполнить",
-        title: "🗺️ FTB Quest Генератор заданий — Солнце (версия 1.8)",
+        title: "🗺️ FTB Quest Генератор заданий — Луна (версия 1.9)",
 		lblLootColor: "🎨 Цвет:",
 		btnCustomLootMode: "🛠️ Свой выбор",
 		phCustomCrateName: "Название сундука...",
@@ -4098,7 +4313,7 @@ const lng = {
 		th_max: "Max",
 		btnPandora: "🎲 Pandora's Chest",
 		ttlPandoraCount: "Number of random items for Pandora's Chest",
-        title: "🗺️ FTB Quests Quest Generator — Sun (version 1.8)",
+        title: "🗺️ FTB Quests Quest Generator — Moon (version 1.9)",
         chapterLabel: "📝 Quest Chapter Title in-game:",
         chapterPlaceholder: "e.g., Survival, Magic, Mining",
         mcStyleBtn: "🎲 MC Style Name",
@@ -5277,6 +5492,40 @@ function setLanguage(lang) {
         }
     }
 
+window.filterSelectOptions = function(selectId, query) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    const q = (query || "").toLowerCase().trim();
+
+    Array.from(sel.querySelectorAll('option')).forEach(opt => {
+        const match = opt.text.toLowerCase().includes(q) || opt.value.toLowerCase().includes(q);
+        opt.hidden = !match;
+    });
+
+    Array.from(sel.querySelectorAll('optgroup')).forEach(group => {
+        const hasVisible = Array.from(group.children).some(opt => !opt.hidden);
+        group.hidden = !hasVisible;
+    });
+
+    const firstVisible = Array.from(sel.querySelectorAll('option')).find(opt => !opt.hidden);
+    if (firstVisible) sel.value = firstVisible.value;
+};
+
+
+    const filterPhByLang = {
+        ru:    { t: "🔍 Фильтр целей...",   r: "🔍 Фильтр наград..." },
+        en:    { t: "🔍 Filter targets...",  r: "🔍 Filter rewards..." },
+        ja:    { t: "🔍 目標を絞り込む...",   r: "🔍 報酬を絞り込む..." },
+        zh_sp: { t: "🔍 筛选目标...",        r: "🔍 筛选奖励..." },
+        zh_tr: { t: "🔍 篩選目標...",        r: "🔍 篩選獎勵..." },
+        ko:    { t: "🔍 목표 필터...",       r: "🔍 보상 필터..." }
+    };
+    const fPh = filterPhByLang[lang] || filterPhByLang.en;
+    const tSearch = document.getElementById('qTargetSearch');
+    const rSearch = document.getElementById('qRewardSearch');
+    if (tSearch) tSearch.placeholder = fPh.t;
+    if (rSearch) rSearch.placeholder = fPh.r;
+
     // 8. Переводим названия кнопок категорий (по их дата-атрибутам)
     const updateSingleBtn = (key, text) => {
         const btn = document.querySelector('.tab-btn[data-btn="' + key + '"]');
@@ -6320,12 +6569,46 @@ window.dbNamesByLang = {
     }
 };
 
-// Вспомогательная функция получения переведённого имени цели из db
+// =========================================================================
+// [ЛУНА 1.9]: Вспомогательная функция получения переведённого имени цели (из db и lootRegistry)
+// =========================================================================
 window.getDbItemName = function(item) {
     if (!item) return "";
-    if (currentLang === "ru") return item.name;
+    if (currentLang === "ru") {
+        const rawRu = item.name || "";
+        return item.type === 'kill' ? rawRu.replace(/\s*\(Яйцо\)/i, '') : rawRu;
+    }
+
     const entry = window.dbNamesByLang && window.dbNamesByLang[item.id];
-    return (entry && entry[currentLang]) || (entry && entry.en) || item.name;
+    if (entry && (entry[currentLang] || entry.en)) {
+        return entry[currentLang] || entry.en;
+    }
+
+    // Поиск перевода для расширенных предметов и мобов из lootRegistry
+    if (window.lootRegistry) {
+        const lookupKey = item.type === 'kill' ? `minecraft:spawn_egg|${item.id}` : item.id;
+        const extra = window.mcItemNames && (window.mcItemNames[lookupKey] || window.mcItemNames[item.id]);
+        if (extra && extra[currentLang]) {
+            const icon = (item.name && item.name.includes(' ')) ? item.name.split(' ')[0] : '📦';
+            return `${icon} ${extra[currentLang]}`;
+        }
+        // Если включён английский язык, берём name_en из самого lootRegistry
+        if (currentLang === "en") {
+            for (const cat in window.lootRegistry) {
+                if (!Array.isArray(window.lootRegistry[cat])) continue;
+                const found = window.lootRegistry[cat].find(it => 
+                    (it.damage ? `${it.id}:${it.damage}` : it.id) === item.id ||
+                    (it.nbt && it.nbt.includes(`"${item.id}"`))
+                );
+                if (found && found.name_en) {
+                    const cleanEn = found.name_en.replace(/^Spawn\s+/i, '');
+                    return `${found.icon || '📦'} ${cleanEn}`;
+                }
+            }
+        }
+    }
+
+    return item.localizedName || item.name || item.id;
 };
 
 // =========================================================================
@@ -6400,6 +6683,183 @@ window.questMetaRules = {
     "minecraft:enderman":       { tier: 5, maxCount: 15, minCount: 2,  step: 2 },
     "minecraft:elder_guardian": { tier: 5, maxCount: 3,  minCount: 1,  step: 1 }
 };
+
+// =========================================================================
+// [ЛУНА 1.9+]: ЕДИНЫЙ ПРОВАЙДЕР ЦЕЛЕЙ ДЛЯ РУЧНОГО И СЛУЧАЙНОГО ГЕНЕРАТОРА
+// =========================================================================
+window.getAutoMetaRule = function(id, taskType) {
+    if (window.questMetaRules && window.questMetaRules[id]) {
+        return window.questMetaRules[id];
+    }
+    if (taskType === 'kill') {
+        if (/wither|elder_guardian|shulker|evocation|ghast|blaze|enderman/.test(id)) {
+            return { tier: 4, maxCount: 6, minCount: 1, step: 1 };
+        }
+        if (/guardian|vindication|witch|vex|magma_cube|pigman|creeper/.test(id)) {
+            return { tier: 3, maxCount: 10, minCount: 2, step: 2 };
+        }
+        if (/polar_bear|mooshroom|llama|parrot|ocelot|wolf|horse|donkey|mule/.test(id)) {
+            return { tier: 2, maxCount: 5, minCount: 1, step: 1 };
+        }
+        return { tier: 1, maxCount: 12, minCount: 2, step: 2 };
+    }
+    // Экипировка и инструменты — всегда 1 шт., но разный тир по материалу
+    if (/pickaxe|axe|shovel|hoe|sword|helmet|chestplate|leggings|boots|shield|bow|shears|flint_and_steel|fishing_rod|saddle/.test(id)) {
+        if (id.includes('diamond')) return { tier: 4, maxCount: 1, minCount: 1, step: 1 };
+        if (id.includes('golden'))  return { tier: 3, maxCount: 1, minCount: 1, step: 1 };
+        if (id.includes('iron') || id.includes('chainmail') || id.includes('shield') || id.includes('bow')) {
+            return { tier: 2, maxCount: 1, minCount: 1, step: 1 };
+        }
+        return { tier: 1, maxCount: 1, minCount: 1, step: 1 }; // Дерево и камень — Tier 1!
+    }
+    // Редкие блоки и драгоценности
+    if (/diamond|emerald|beacon|dragon|shulker|chorus|purpur|end_/.test(id)) {
+        return { tier: 4, maxCount: 16, minCount: 1, step: 2 };
+    }
+    if (/gold|obsidian|nether|quartz|piston|observer|comparator|repeater|dispenser|hopper/.test(id)) {
+        return { tier: 3, maxCount: 24, minCount: 2, step: 4 };
+    }
+    if (/iron|redstone|rail|lapis|prismarine|sea_lantern|cooked_|pie|stew|soup|cookie/.test(id)) {
+        return { tier: 2, maxCount: 32, minCount: 4, step: 4 };
+    }
+    // Базовая еда, дерево, камень, декоративные блоки
+    return { tier: 1, maxCount: 64, minCount: 8, step: 8 };
+};
+
+// =========================================================================
+
+window.getCategoryItemsPool = function(type) {
+    const result = [];
+    const addedIds = new Set();
+
+    // 1. Базовые цели из db[type]
+    if (db[type]) {
+        db[type].forEach(item => {
+            const label = (typeof window.getDbItemName === "function") ? window.getDbItemName(item) : (item.name || item.id);
+            result.push({
+                id: item.id,
+                type: item.type,
+                name: item.name,
+                localizedName: label,
+                cat: type
+            });
+            addedIds.add(item.id);
+        });
+    }
+
+    if (!window.lootRegistry) return result;
+
+    const unobtainableIds = new Set([
+        'minecraft:bedrock', 'minecraft:barrier', 'minecraft:command_block',
+        'minecraft:repeating_command_block', 'minecraft:chain_command_block',
+        'minecraft:command_block_minecart', 'minecraft:structure_block',
+        'minecraft:structure_void', 'minecraft:mob_spawner', 'minecraft:end_portal_frame',
+        'minecraft:double_stone_slab', 'minecraft:redstone_wire', 'minecraft:chorus_plant',
+        'minecraft:knowledge_book', 'minecraft:brown_mushroom_block', 'minecraft:red_mushroom_block',
+        'minecraft:farmland', 'minecraft:grass_path'
+    ]);
+
+    const addRegistryItem = (item, taskType = 'item', customId = null) => {
+        const fullVal = customId || (item.damage ? `${item.id}:${item.damage}` : item.id);
+        if (addedIds.has(fullVal)) return;
+
+        const lookupKey = customId ? `${item.id}|${customId}` : fullVal;
+        const extraNames = window.mcItemNames && (window.mcItemNames[lookupKey] || window.mcItemNames[fullVal] || window.mcItemNames[item.id]);
+        let cleanName = (currentLang === 'ru')
+            ? item.name_ru
+            : ((extraNames && extraNames[currentLang]) || item.name_en);
+
+        if (taskType === 'kill') {
+            cleanName = cleanName
+                .replace(/\s*\(Яйцо\)/i, '')
+                .replace(/^Spawn\s+/i, '')
+                .replace(/のスポーンエッグ$/, '')
+                .replace(/刷怪蛋$/, '')
+                .replace(/生怪蛋$/, '')
+                .replace(/\s*생성 알$/, '');
+        }
+
+        const fullLabel = `${item.icon || '📦'} ${cleanName}`;
+        result.push({
+            id: fullVal,
+            type: taskType,
+            name: `${item.icon || '📦'} ${item.name_ru}`,
+            localizedName: fullLabel,
+            cat: type
+        });
+        addedIds.add(fullVal);
+    };
+
+    const nonFoodIds = new Set([
+        'minecraft:bucket', 'minecraft:water_bucket', 'minecraft:lava_bucket',
+        'minecraft:glass_bottle', 'minecraft:brewing_stand', 'minecraft:cauldron',
+        'minecraft:nether_wart', 'minecraft:blaze_powder', 'minecraft:magma_cream',
+        'minecraft:fermented_spider_eye', 'minecraft:speckled_melon',
+        'minecraft:dragon_breath', 'minecraft:spider_eye', 'minecraft:poisonous_potato'
+    ]);
+    const ediblePlantIds = new Set([
+        'minecraft:wheat', 'minecraft:carrot', 'minecraft:potato',
+        'minecraft:pumpkin', 'minecraft:melon_block', 'minecraft:apple',
+        'minecraft:chorus_fruit', 'minecraft:chorus_fruit_popped',
+        'minecraft:brown_mushroom', 'minecraft:red_mushroom'
+    ]);
+    const gearKeywords = ['sword', 'bow', 'arrow', 'helmet', 'chestplate', 'leggings', 'boots', 'shield', 'horse_armor'];
+    const toolKeywords = ['pickaxe', 'axe', 'shovel', 'hoe', 'shears', 'flint_and_steel', 'fishing_rod', 'carrot_on_a_stick', 'lead', 'name_tag', 'saddle'];
+
+    const passiveMobs = new Set([
+        'minecraft:cow', 'minecraft:pig', 'minecraft:sheep', 'minecraft:chicken',
+        'minecraft:rabbit', 'minecraft:mooshroom', 'minecraft:horse', 'minecraft:donkey',
+        'minecraft:mule', 'minecraft:llama', 'minecraft:wolf', 'minecraft:ocelot',
+        'minecraft:parrot', 'minecraft:polar_bear', 'minecraft:squid', 'minecraft:bat'
+    ]);
+    const hostileMobs = new Set([
+        'minecraft:zombie', 'minecraft:zombie_villager', 'minecraft:husk',
+        'minecraft:skeleton', 'minecraft:stray', 'minecraft:spider',
+        'minecraft:cave_spider', 'minecraft:creeper', 'minecraft:slime',
+        'minecraft:witch', 'minecraft:silverfish', 'minecraft:skeleton_horse',
+        'minecraft:zombie_horse', 'minecraft:vindication_illager',
+        'minecraft:evocation_illager', 'minecraft:vex', 'minecraft:guardian',
+        'minecraft:elder_guardian', 'minecraft:blaze', 'minecraft:ghast',
+        'minecraft:magma_cube', 'minecraft:zombie_pigman',
+        'minecraft:wither_skeleton', 'minecraft:enderman', 'minecraft:endermite', 'minecraft:shulker'
+    ]);
+
+    if (type === 'mine') {
+        (window.lootRegistry.ores || []).forEach(it => !it.nbt && addRegistryItem(it, 'item'));
+    } else if (type === 'cook') {
+        (window.lootRegistry.food_and_alchemy || []).forEach(it => {
+            if (!it.nbt && !it.id.includes('potion') && !nonFoodIds.has(it.id)) addRegistryItem(it, 'item');
+        });
+        (window.lootRegistry.plants || []).forEach(it => {
+            if (!it.nbt && ediblePlantIds.has(it.id)) addRegistryItem(it, 'item');
+        });
+    } else if (type === 'gear') {
+        (window.lootRegistry.equipment || []).forEach(it => {
+            if (!it.nbt && gearKeywords.some(k => it.id.includes(k))) addRegistryItem(it, 'item');
+        });
+    } else if (type === 'tools') {
+        (window.lootRegistry.equipment || []).forEach(it => {
+            if (!it.nbt && toolKeywords.some(k => it.id.includes(k))) addRegistryItem(it, 'item');
+        });
+    } else if (type === 'building') {
+        ['blocks', 'decor', 'redstone'].forEach(cat => {
+            (window.lootRegistry[cat] || []).forEach(it => !it.nbt && addRegistryItem(it, 'item'));
+        });
+    } else if (type === 'trade') {
+        (window.lootRegistry.music_and_modded || []).forEach(it => !it.nbt && it.id !== 'minecraft:knowledge_book' && addRegistryItem(it, 'item'));
+    } else if (type === 'animals' || type === 'kill') {
+        const targetSet = (type === 'animals') ? passiveMobs : hostileMobs;
+        (window.lootRegistry.exotic || []).forEach(it => {
+            if (it.id === 'minecraft:spawn_egg' && it.nbt) {
+                const match = it.nbt.match(/id:"([^"]+)"/);
+                if (match && targetSet.has(match[1])) addRegistryItem(it, 'kill', match[1]);
+            }
+        });
+    }
+
+    return result;
+};
+
 
 window.toggleLogicModal = function(show) {
     const modal = document.getElementById('logicSettingsModal');
@@ -6489,15 +6949,18 @@ function generateRandomQuestline() {
     }
 
     // Собираем плоский пул всех задач с их тирами
+	// ОБНОВЛЕНИ 1.9 ЛУНА
+    // Собираем плоский пул всех задач из единого расширенного провайдера
     let allTasksPool = [];
     categories.forEach(cat => {
-        if (!db[cat]) return;
-        db[cat].forEach(item => {
-            const meta = window.questMetaRules[item.id] || { tier: 2, maxCount: 16, minCount: 1, step: 2 };
+        const catItems = window.getCategoryItemsPool(cat);
+        catItems.forEach(item => {
+            const meta = window.getAutoMetaRule(item.id, item.type);
             allTasksPool.push({
                 id: item.id,
                 type: item.type,
                 name: item.name,
+                localizedName: item.localizedName,
                 cat: cat,
                 tier: meta.tier,
                 maxCount: meta.maxCount,
@@ -6507,7 +6970,8 @@ function generateRandomQuestline() {
         });
     });
 
-    // Хук для будущих модов (когда разблокируешь 🌸, 🏭, 🪄 — пул дополнится автоматически)
+
+    // Хук для будущих модов (когда разблокирую кнопки, чтобы было аводобавнеие -  🌸, 🏭, 🪄 — пул дополнится автоматически)
     if (logic.pool === 'mods' && window.moddedQuestsPool && Array.isArray(window.moddedQuestsPool)) {
         allTasksPool = allTasksPool.concat(window.moddedQuestsPool);
     }
@@ -6636,7 +7100,7 @@ function generateRandomQuestline() {
             3: [
                 { id: "minecraft:iron_ore", min: 3, max: 8 },
                 { id: "minecraft:iron_ingot", min: 2, max: 6 },
-                { id: "minecraft:dye:4", min: 4, max: 12 },
+                { id: "minecraft:lapis_block", min: 1, max: 3 },
                 { id: "minecraft:redstone", min: 6, max: 16 },
                 { id: "minecraft:bookshelf", min: 1, max: 3 },
                 { id: "minecraft:experience_bottle", min: 3, max: 6 }
@@ -6693,6 +7157,7 @@ function generateRandomQuestline() {
         if (questTargets.length > 1) {
             const multiTaskTitles = {
                 ru: "🎰 Комплексное испытание",
+				en: "🎰 Comprehensive test",
                 ja: "🎰 複合試練",
                 zh_sp: "🎰 综合试炼",
                 zh_tr: "🎰 綜合試煉",
@@ -6948,7 +7413,7 @@ function updateChainUI() {
 
             // Уровень 3–4: Красители, руды, слитки и опыт
             "minecraft:experience_bottle": { icon: "🧪", ru: "Пузырёк опыта", ja: "エンチャントの瓶", zh_sp: "附魔之瓶", zh_tr: "附魔之瓶", ko: "경험치 병", en: "Experience Bottle" },
-            "minecraft:dye:4":             { icon: "🔷", ru: "Лазурит (Краситель)", ja: "ラピスラズリ", zh_sp: "青金石", zh_tr: "青金石", ko: "청금석", en: "Lapis Lazuli" },
+            "minecraft:lapis_block": { icon: "🟦", ru: "Лазуритовый блок", ja: "ラピスラズリブロック", zh_sp: "青金石块", zh_tr: "青金石方塊", ko: "청금석 블록", en: "Lapis Lazuli Block" },
             "minecraft:dye:1":             { icon: "🌹", ru: "Красный краситель", ja: "赤色の染料", zh_sp: "玫瑰红", zh_tr: "玫瑰紅", ko: "빨간색 염료", en: "Rose Red" },
             "minecraft:dye:11":            { icon: "🌼", ru: "Жёлтый краситель", ja: "黄色の染料", zh_sp: "蒲公英黄", zh_tr: "蒲公英黃", ko: "노란색 염료", en: "Dandelion Yellow" },
             "minecraft:iron_ore":          { icon: "⛏️", ru: "Железная руда", ja: "鉄鉱石", zh_sp: "铁矿石", zh_tr: "鐵礦", ko: "철 광석", en: "Iron Ore" },
@@ -7019,7 +7484,7 @@ function updateChainUI() {
         // Генерируем HTML-строки для всех наград из нашего списка
         let visualRewardsHtml = '';
 
-        currentVisualRewards.forEach(r => {
+               currentVisualRewards.forEach(r => {
             let cleanRewardName = "";
             let rewardIcon = "🥩";
 
@@ -7035,9 +7500,31 @@ function updateChainUI() {
                 cleanRewardName = cratePrefix[currentLang] || ("Crate: " + (chTitle || "Loot"));
                 rewardIcon = "🎁";
             } else {
-                const info = rewardNamesById[r.id] || rewardNamesById["minecraft:cooked_beef"];
-                rewardIcon = info.icon;
-                cleanRewardName = info[currentLang] || info.en;
+                const info = rewardNamesById[r.id];
+                if (info) {
+                    rewardIcon = info.icon;
+                    cleanRewardName = info[currentLang] || info.en;
+                } else {
+                    let foundItem = null;
+                    if (window.lootRegistry) {
+                        for (const cat in window.lootRegistry) {
+                            if (!Array.isArray(window.lootRegistry[cat])) continue;
+                            foundItem = window.lootRegistry[cat].find(it => {
+                                const itVal = it.damage ? `${it.id}:${it.damage}` : it.id;
+                                return itVal === r.id || it.id === r.id;
+                            });
+                            if (foundItem) break;
+                        }
+                    }
+                    if (foundItem) {
+                        rewardIcon = foundItem.icon || "📦";
+                        const extra = window.mcItemNames && (window.mcItemNames[r.id] || window.mcItemNames[foundItem.id]);
+                        cleanRewardName = (currentLang === 'ru') ? foundItem.name_ru : ((extra && extra[currentLang]) || foundItem.name_en);
+                    } else {
+                        rewardIcon = "📦";
+                        cleanRewardName = r.id;
+                    }
+                }
             }
 
             visualRewardsHtml += '<div style="margin-left: 15px; color: #333; margin-top: 4px;">' + 
@@ -7051,7 +7538,12 @@ function updateChainUI() {
             '<div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed #e2e0d8; padding-bottom: 8px; margin-bottom: 6px;">' +
                 // ЛЕВАЯ СТОРОНА: Номер и Название задания
                 '<div style="font-size: 14px; max-width: 70%;">' +
-                    '№' + (idx + 1) + '. <b>' + q.title + '</b> <span style="color: #888; font-size: 12px;">(' + t.defaultDesc + ')</span>' +
+                    '№' + (idx + 1) + '. ' +
+                    '<input type="text" value="' + String(q.title || '').split('"').join('&quot;') + '" ' +
+                    'onchange="updateQuestTitle(' + idx + ', this.value)" ' +
+                    'title="Нажмите, чтобы изменить название задания" ' +
+                    'style="font-weight: bold; font-size: 13px; color: inherit; background: rgba(128,128,128,0.08); border: 1px dashed rgba(128,128,128,0.35); border-radius: 3px; padding: 2px 6px; width: 65%; max-width: 340px;">' +
+                    ' <span style="color: #888; font-size: 12px;">(' + t.defaultDesc + ')</span>' +
                 '</div>' +
                 // ПРАВАЯ СТОРОНА: Умный блок плашек сложности/наград и имя файла
                 '<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 150px; text-align: right;">' +
@@ -7240,12 +7732,12 @@ function downloadAllFiles() {
                 let baseItemID = sub.id;
                 let itemDamage = 0;
 
-                // Безопасный разбор ID предметов с метаданными (sub-id) без скобок
-                if (sub.id.includes(":") && sub.id.indexOf(":") !== sub.id.lastIndexOf(":")) {
-                    let firstColon = sub.id.indexOf(":");
-                    let secondColon = sub.id.indexOf(":", firstColon + 1);
-                    baseItemID = sub.id.substring(0, secondColon);
-                    itemDamage = parseInt(sub.id.substring(secondColon + 1)) || 0;
+                if (sub.id && sub.id.includes(":")) {
+                    let parts = sub.id.split(":");
+                    if (parts.length === 3) {
+                        baseItemID = parts[0] + ":" + parts[1];
+                        itemDamage = parseInt(parts[2]) || 0;
+                    }
                 }
 
                 let consumeValue = "false";
@@ -7255,11 +7747,12 @@ function downloadAllFiles() {
                     consumeValue = "true";
                 }
 
-                // ИСПРАВЛЕНО: count вынесен из массива items на уровень задачи
+                // Родной формат FTB Quests 1.12.2: "minecraft:dye 1 4" при наличии метадаты
+                let itemSpec = itemDamage > 0 ? (baseItemID + " 1 " + itemDamage) : baseItemID;
+
                 taskBlock += "\t\t\ttype: \"item\",\n" +
                     "\t\t\titems: [{\n" +
-                    "\t\t\t\titem: \"" + baseItemID + "\",\n" +
-                    "\t\t\t\tDamage: " + itemDamage + "s\n" +
+                    "\t\t\t\titem: \"" + itemSpec + "\"\n" +
                     "\t\t\t}],\n" +
                     (sub.count > 1 ? "\t\t\tcount: " + sub.count + "L,\n" : "") +
                     "\t\t\tconsume_items: " + consumeValue + "\n";
@@ -9045,6 +9538,12 @@ const _prevSetLanguage2 = window.setLanguage;
 window.setLanguage = function(lang) {
     if (typeof _prevSetLanguage2 === 'function') _prevSetLanguage2(lang);
     window.updateThemeModalUI();
+};
+window.updateQuestTitle = function(idx, newTitle) {
+    if (questChain[idx] && newTitle.trim()) {
+        questChain[idx].title = newTitle.trim();
+        if (typeof drawCanvas === 'function') drawCanvas();
+    }
 };
 
 </script>
