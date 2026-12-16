@@ -6,6 +6,7 @@
 
 * **作者:** [picadoni](https://github.com/picadoni)
 * **授權條款:** 《絕對》版授權協議 (Charityware) — 詳情請參閱 [`LICENSE`](./LICENSE) 檔案。
+* **第三方許可證：** MIT、CC-BY 4.0 與 CC0 1.0 — 詳情請參閱 [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt)。
 
 ---
 
