@@ -14,8 +14,23 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 
 ## 🚀 Development History & Changelog
 
-### 🗺️ FTB Quests Quest Generator — Moon (version 1.9)
-* **Status:** In Development (Test version on the way)
+### 🗺️ FTB Quests — Quest Generator — Moon (Version 1.9)
+* **Status:** In Development (Test version)
+* **Updates:**
+  * Added a program icon/favicon (just like full-fledged websites).
+  * Added previously missing items — wooden and stone tools and weapons.
+  * Expanded reward and task selection to match the built-in item dictionary: you can now assign any item as a reward, just like in tasks.
+  * Optimized the code and quest generation logic.
+  * Removed technical blocks and items from the task pool.
+  * Added a quick search bar (text input) by item, mob, or statistic name for tasks and rewards.
+  * Added a quick page scroll button (up/down).
+  * Added the ability to rename already generated quests.
+* **Changed:**
+  * "Target Amount" field: added adjustment buttons and manual input for any number without previous limits.
+* **Fixes:**
+  * Fixed an old bug with dye selection: all colors now work properly instead of constantly turning into ink sacs.
+
+> *The Moon is the night sun. While the Sun shines by day and gives warmth, the Moon shines by night: illuminating meadows and fields, revealing what is hidden in the dark. For without the Moon, there would be no light in the night…*
 
 ### 🗺️ FTB Quests Quest Generator — Sun (version 1.8) — [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/1.8/)
 * **Updates:**
