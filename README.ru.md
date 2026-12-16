@@ -7,6 +7,7 @@
 
 * **Автор:** [picadoni](https://github.com/picadoni)
 * **Лицензия:** Лицензионное соглашение версии «Абсолют» (Charityware) — подробнее в файле [`LICENSE`](./LICENSE).
+* **Лицензии сторонних компонентов:** MIT, CC-BY 4.0 и CC0 1.0 — подробности см. в [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt).
 
 ---
 
