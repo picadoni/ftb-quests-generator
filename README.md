@@ -17,20 +17,29 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 ## 🚀 Development History & Changelog
 
 ### 🗺️ FTB Quests — Quest Generator — Moon (Version 1.9) [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/)
-* **Status:** In Development (Test version)
-* **Updates:**
-  * Added a program icon/favicon (just like full-fledged websites).
-  * Added previously missing items — wooden and stone tools and weapons.
-  * Expanded reward and task selection to match the built-in item dictionary: you can now assign any item as a reward, just like in tasks.
-  * Optimized the code and quest generation logic.
-  * Removed technical blocks and items from the task pool.
-  * Added a quick search bar (text input) by item, mob, or statistic name for tasks and rewards.
-  * Added a quick page scroll button (up/down).
-  * Added the ability to rename already generated quests.
-* **Changed:**
-  * "Target Amount" field: added adjustment buttons and manual input for any number without previous limits.
-* **Fixes:**
-  * Fixed an old bug with dye selection: all colors now work properly instead of constantly turning into ink sacs.
+### Updates:
+* Added a program icon/favicon (just like full-fledged websites).
+* Added previously missing items — wooden and stone tools and weapons.
+* Expanded the selection of rewards and tasks according to the built-in item dictionary: now any item can be assigned as a reward, just like in tasks.
+* Optimized the code and quest generation logic.
+* Removed technical blocks and unobtainable items from the task pool.
+* Added quick search (input filter) by item, mob, or stat name for both tasks and rewards.
+* Added a quick page scroll button (top / center / bottom).
+* Added the ability to rename already generated quests.
+* Added a toggle checkbox to enable/disable adding a reward loot crate to each quest in the "Generation & Progression Logic" window (enabled by default).
+
+### Changed:
+* "Target Amount" field: added quick adjustment buttons and manual input for any custom number without previous limits.
+* Language/flag selection is now tucked behind a globe icon, displaying the currently selected flag next to it.
+
+### Fixes:
+* Fixed an old bug with dye selection: all colors now work properly instead of constantly turning into ink sacs.
+* Fixed reward logic, removed rigid reward caps for the "I AM THE JUDGE" difficulty, and updated prize progression.
+
+### Note:
+Starting with version 2.0, the project will split into an Extended edition and a Standard edition.
+The Standard edition will include everything from 1.7, while the Extended edition will feature the kitty, music, and expanded content; it will be available on GitHub and possibly on CurseForge.
+Please also note that the Extended edition may include mods that did not (and will not) make it into the Standard edition. Release of the Extended edition on PlanetMinecraft (PMC) will be upon request/comment on the post!
 
 > *The Moon is the night sun. While the Sun shines by day and gives warmth, the Moon shines by night: illuminating meadows and fields, revealing what is hidden in the dark. For without the Moon, there would be no light in the night…*
 
