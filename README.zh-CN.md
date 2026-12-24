@@ -12,6 +12,9 @@
 
 ## 🚀 开发历程与更新日志
 
+### 🗺️ FTB Quests 任务生成器 — 地球（版本 2.0）
+状态：开发中（测试版即将推出）
+
 ### 🗺️ FTB Quests — 任务生成器 — 月亮（版本 1.9）[🚀 启动](https://picadoni.github.io/ftb-quests-generator/)
 * **更新内容：**
   * 添加了程序图标 / 网站图标（Favicon），呈现如完整网站般的视觉效果。
