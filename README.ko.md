@@ -16,7 +16,7 @@
 ### 🗺️ FTB Quests 퀘스트 생성기 — 지구 (버전 2.0)
 상태: 개발 중 (테스트 버전 준비 중)
 
-### 🗺️ FTB Quests — 퀘스트 생성기 — 달 (버전 1.9) [🚀 실행하기](https://picadoni.github.io/ftb-quests-generator/)
+### 🗺️ FTB Quests — 퀘스트 생성기 — 달 (버전 1.9) [🚀 실행하기](https://picadoni.github.io/ftb-quests-generator/1.9/)
 * **업데이트:**
   * 프로그램 아이콘 / 파비콘을 추가했습니다 (일반 웹사이트와 동일한 형태).
   * 기존에 누락되었던 아이템(나무 및 돌 도구와 무기)을 추가했습니다.
