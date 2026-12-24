@@ -17,7 +17,7 @@ MinecraftのMOD **FTB Quests** 向けに、クエストライン、チャプタ�
 ### 🗺️ FTB Quests クエストジェネレーター — 地球（バージョン 2.0）
 ステータス：開発中（テスト版を準備中）
 
-### 🗺️ FTB Quests — クエストジェネレーター — 月（バージョン 1.9）[🚀 起動する](https://picadoni.github.io/ftb-quests-generator/)
+### 🗺️ FTB Quests — クエストジェネレーター — 月（バージョン 1.9）[🚀 起動する](https://picadoni.github.io/ftb-quests-generator/1.9/)
 * **アップデート内容：**
   * プログラムのアイコン／ファビコンを追加しました（本格的なWebサイトと同様の表示）。
   * これまで不足していたアイテム（木製・石製のツールおよび武器）を追加しました。
