@@ -17,7 +17,6 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 ## 🚀 Development History & Changelog
 
 ## 🗺️ FTB Quests Quest Generator — Earth (Version 2.0)
-
 Status: In Development (Test build on the way)
 
 
