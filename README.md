@@ -32,15 +32,15 @@ Status: In Development (Test build on the way)
   * Added the ability to rename already generated quests.
   * Added a toggle checkbox to enable/disable adding a reward loot crate to each quest in the "Generation & Progression Logic" window (enabled by default).
 
-### Changed:**
-* "Target Amount" field: added quick adjustment buttons and manual input for any custom number without previous limits.
-* Language/flag selection is now tucked behind a globe icon, displaying the currently selected flag next to it.
+* **Changed:**
+  * "Target Amount" field: added quick adjustment buttons and manual input for any custom number without previous limits.
+  * Language/flag selection is now tucked behind a globe icon, displaying the currently selected flag next to it.
 
-### Fixes:**
-* Fixed an old bug with dye selection: all colors now work properly instead of constantly turning into ink sacs.
-* Fixed reward logic, removed rigid reward caps for the "I AM THE JUDGE" difficulty, and updated prize progression.
+* **Fixes:**
+  * Fixed an old bug with dye selection: all colors now work properly instead of constantly turning into ink sacs.
+  * Fixed reward logic, removed rigid reward caps for the "I AM THE JUDGE" difficulty, and updated prize progression.
 
-### Note:**
+* **Note:**
 Starting with version 2.0, the project will split into an Extended edition and a Standard edition.
 The Standard edition will include everything from 1.7, while the Extended edition will feature the kitty, music, and expanded content; it will be available on GitHub and possibly on CurseForge.
 Please also note that the Extended edition may include mods that did not (and will not) make it into the Standard edition. Release of the Extended edition on PlanetMinecraft (PMC) will be upon request/comment on the post!
