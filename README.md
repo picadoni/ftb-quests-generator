@@ -16,6 +16,11 @@ A web-based online tool for quickly creating questlines, chapters, geometric lay
 
 ## 🚀 Development History & Changelog
 
+## 🗺️ FTB Quests Quest Generator — Earth (Version 2.0)
+
+Status: In Development (Test build on the way)
+
+
 ### 🗺️ FTB Quests — Quest Generator — Moon (Version 1.9) [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/)
 ### Updates:
 * Added a program icon/favicon (just like full-fledged websites).
