@@ -15,7 +15,7 @@
 ### 🗺️ FTB Quests 任務生成器 — 地球（版本 2.0）
 狀態：開發中（測試版即將推出）
 
-### 🗺️ FTB Quests — 任務生成器 — 月亮（版本 1.9）[🚀 啟動](https://picadoni.github.io/ftb-quests-generator/)
+### 🗺️ FTB Quests — 任務生成器 — 月亮（版本 1.9）[🚀 啟動](https://picadoni.github.io/ftb-quests-generator/1.9/)
 * **更新內容：**
   * 新增了程式圖示 / 網站圖示（Favicon），呈現如完整網站般的視覺效果。
   * 補全了先前缺失的物品——木質與石質工具及武器。
