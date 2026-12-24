@@ -13,6 +13,8 @@
 
 ## 🚀 개발 히스토리 및 변경 로그
 
+### 🗺️ FTB Quests 퀘스트 생성기 — 지구 (버전 2.0)
+상태: 개발 중 (테스트 버전 준비 중)
 
 ### 🗺️ FTB Quests — 퀘스트 생성기 — 달 (버전 1.9) [🚀 실행하기](https://picadoni.github.io/ftb-quests-generator/)
 * **업데이트:**
