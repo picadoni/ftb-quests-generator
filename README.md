@@ -5,7 +5,11 @@
 
 # 🗺️ FTB Quests — Quest Generator
 
-A web-based online tool for quickly creating questlines, chapters, geometric layouts, and rewards for the **Minecraft FTB Quests** mod. Runs directly in your browser with automatic HEX-ID generation, difficulty scaling, and one-click `.zip` export.
+A web-based tool (online generator) for quickly creating questlines, chapters, geometric layouts, and rewards for the **Minecraft FTB Quests** mod. Works directly in your browser with automatic HEX-ID generation, difficulty scaling, and one-click `.zip` export.
+
+> 💡 **Offline Mode:** To use the generator without an internet connection, go to the **Releases** section and download the archive — or simply open the live web page in your browser, **right-click**, select **"Save as..."** (HTML), and run the saved file locally on your PC anytime.
+
+
 
 * **Author:** [picadoni](https://github.com/picadoni)
 * **License:** "Absolute" Version License Agreement (Charityware) — see [`LICENSE`](./LICENSE) for details.
