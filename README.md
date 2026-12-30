@@ -39,7 +39,7 @@ A web-based tool (online generator) for quickly creating questlines, chapters, g
 
 ---
 
-### 🗺️ FTB Quests — Quest Generator: Earth (Version 2.0 — Extended) [🚀 Launch](https://github.io)
+### 🗺️ FTB Quests — Quest Generator: Earth (Version 2.0 — Extended) [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/2.0-Extended/)
 **Status:** In Development (Test Build)
 
 **Updates:**
