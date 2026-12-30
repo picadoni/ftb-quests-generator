@@ -20,9 +20,40 @@ A web-based tool (online generator) for quickly creating questlines, chapters, g
 
 ## 🚀 Development History & Changelog
 
-### 🗺️ FTB Quests Quest Generator — Earth (Version 2.0)
-Status: In Development (Test build on the way)
+### 🗺️ FTB Quests — Quest Generator: Earth (Version 2.0 — Standard) [🚀 Launch](https://github.io)
+**Status:** In Development (Test Build)
 
+**Updates:**
+
+* **Mod Manager & Dump Importer:** Added a modal window with a dump parser (a list of all items and fluids from your modpack).
+* **Convenient Navigation:** Includes category filtering (items, fluids, etc.) and a global search bar by name.
+* **Dump Guide:** Added instructions on how to export a dump and a link to the recommended mod (which preserves readable item names so you don't have to guess from raw IDs).
+* **📖 Story & Eras (Pseudo-AI):** Generation of story-driven questlines *(work in progress, feature not yet active)*.
+* **New Logic Toggle:** Allows reverting the generation logic back to version 1.7 ("chaos mode").
+* **Reward Chests Toggle:** Option to disable reward chests for pure hardcore mode.
+* **UI Cleanup:** All modal windows have been properly named to match their roles in the generator.
+
+> ⚠️ **Language Note:** Localization into other languages is not ready yet — only **Russian** is currently available in this test build.
+>
+> 💡 **Note:** Music and the pixel cat are available only in the **Extended** edition. The Standard edition is a lightweight version for those who want pure functionality without extra decor.
+
+---
+
+### 🗺️ FTB Quests — Quest Generator: Earth (Version 2.0 — Extended) [🚀 Launch](https://github.io)
+**Status:** In Development (Test Build)
+
+**Updates:**
+
+* Includes all features from the Standard edition.
+* Restored chibi characters from version 0.4 (previously removed due to code/core instability) *(in progress — coming after the full release of Standard 2.0)*.
+* Added a background music track *(in progress — coming after the full release of Standard 2.0)*.
+* Added a custom starting background artwork previously drawn for another project *(in progress — coming after the full release of Standard 2.0)*.
+
+> 💡 **Note:** Music and the pixel cat are exclusive to this edition.
+
+> *Earth — for some it is Paradise, and for others it is Hell. It is multifaceted and multilayered: on the surface there is one thing, while beneath the layers of soil, deep in the depths, lies something completely different... And, perhaps...*
+
+---
 
 ### 🗺️ FTB Quests — Quest Generator — Moon (Version 1.9) [🚀 Launch](https://picadoni.github.io/ftb-quests-generator/1.9/)
 * **Updates:**
