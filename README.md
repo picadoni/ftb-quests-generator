@@ -33,8 +33,6 @@ A web-based tool (online generator) for quickly creating questlines, chapters, g
 * **Reward Chests Toggle:** Option to disable reward chests for pure hardcore mode.
 * **UI Cleanup:** All modal windows have been properly named to match their roles in the generator.
 
-> ⚠️ **Language Note:** Localization into other languages is not ready yet — only **Russian** is currently available in this test build.
->
 > 💡 **Note:** Music and the pixel cat are available only in the **Extended** edition. The Standard edition is a lightweight version for those who want pure functionality without extra decor.
 
 ---
