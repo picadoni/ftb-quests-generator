@@ -1110,55 +1110,54 @@ function switchLicenseTab(tab) {
         
         <!-- Шапка окна -->
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(153,204,255,0.25); padding-bottom: 10px;">
-            <h3 style="margin: 0; font-size: 17px; color: #3498db; text-transform: uppercase; letter-spacing: 0.5px;">🧪 Менеджер модов и импорт дампа (Экспериментально - Земля 2.0)</h3>
+            <h3 id="lblModMgrTitle" style="margin: 0; font-size: 17px; color: #3498db; text-transform: uppercase; letter-spacing: 0.5px;">🧪 Менеджер модов и импорт дампа (Экспериментально - Земля 2.0)</h3>
             <button type="button" onclick="window.toggleModManagerModal(false)" style="background: rgba(255,85,85,0.15); color: #ff6666; border: 1px solid rgba(255,85,85,0.4); border-radius: 4px; width: 28px; height: 28px; font-weight: bold; cursor: pointer;">✕</button>
         </div>
 
-   <!-- Зона загрузки файла, кнопка инструкции и статуса -->
-	<div style="background: rgba(52, 152, 219, 0.08); border: 1px dashed rgba(52, 152, 219, 0.45); padding: 10px 14px; border-radius: 5px; display: flex; flex-direction: column; gap: 8px;">
-		<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-			<div style="flex: 1; min-width: 240px;">
-				<div style="font-size: 12.5px; font-weight: bold; color: #99ccff;">📂 Загрузите дамп TellMe (items.csv), NEI или CraftTweaker (crafttweaker.log):</div>
-				<div id="modDumpStatus" style="font-size: 11.5px; color: #aaa; margin-top: 3px;">Файл не загружен. Ванильный Minecraft и технический мусор отсеиваются автоматически.</div>
-			</div>
-			<div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-				<button type="button" onclick="var el=document.getElementById('modDumpHelpBox'); el.style.display=(el.style.display==='none'?'flex':'none');" style="background: rgba(255, 204, 0, 0.14); color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.55); padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer;">❓ Инструкция</button>
-				<label style="background: #2980b9; color: #fff; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; margin: 0;">
-					📁 Выбрать файл дампа
-					<input type="file" id="modDumpFileInput" accept=".csv,.txt,.log" onchange="window.handleModDumpUpload(this)" style="display: none;">
-				</label>
-			</div>
-		</div>
+        <!-- Зона загрузки файла, кнопка инструкции и статуса -->
+        <div style="background: rgba(52, 152, 219, 0.08); border: 1px dashed rgba(52, 152, 219, 0.45); padding: 10px 14px; border-radius: 5px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="flex: 1; min-width: 240px;">
+                    <div id="lblModDumpPrompt" style="font-size: 12.5px; font-weight: bold; color: #99ccff;">📂 Загрузите дамп TellMe (items.csv), NEI или CraftTweaker (crafttweaker.log):</div>
+                    <div id="modDumpStatus" style="font-size: 11.5px; color: #aaa; margin-top: 3px;">Файл не загружен. Ванильный Minecraft и технический мусор отсеиваются автоматически.</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                    <button id="btnModDumpHelp" type="button" onclick="var el=document.getElementById('modDumpHelpBox'); el.style.display=(el.style.display==='none'?'flex':'none');" style="background: rgba(255, 204, 0, 0.14); color: #ffcc00; border: 1px solid rgba(255, 204, 0, 0.55); padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer;">❓ Инструкция</button>
+                    <label style="background: #2980b9; color: #fff; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; margin: 0;">
+                        <span id="lblModDumpUploadBtn">📁 Выбрать файл дампа</span>
+                        <input type="file" id="modDumpFileInput" accept=".csv,.txt,.log" onchange="window.handleModDumpUpload(this)" style="display: none;">
+                    </label>
+                </div>
+            </div>
 
-		<!-- Сворачиваемая памятка (открывается по кнопке ❓ Инструкция) -->
-		<div id="modDumpHelpBox" style="display: none; flex-direction: column; gap: 6px; border-top: 1px solid rgba(153,204,255,0.2); padding-top: 8px; font-size: 11.5px; color: #ddd; line-height: 1.45;">
-			<div>1. <b>Лучший способ (с русскими/английскими названиями):</b> установите лёгкий мод <a href="https://www.curseforge.com/minecraft/mc-mods/tellme" target="_blank" style="color: #66b3ff; font-weight: bold;">TellMe (CurseForge)</a>, зайдите в мир и введите в чат команду (клик для копирования):</div>
-			<div style="display: flex; gap: 6px; flex-wrap: wrap;">
-				<button type="button" onclick="window.copyDumpCmd('/tellme dump-csv items', this)" style="background: #141414; color: #2ecc71; border: 1px solid #2ecc71; padding: 4px 10px; border-radius: 4px; font-family: monospace; font-size: 11.5px; cursor: pointer;">📋 /tellme dump-csv items</button>
-				<button type="button" onclick="window.copyDumpCmd('/tellme dump items file', this)" style="background: #141414; color: #2ecc71; border: 1px solid rgba(46,204,113,0.5); padding: 4px 10px; border-radius: 4px; font-family: monospace; font-size: 11.5px; cursor: pointer;">📋 /tellme dump items file (альт.)</button>
-			</div>
-			<div style="color: #aaa;">📂 <b>Где искать файл:</b> <code style="background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code></div>
-			<div>2. <b>Без установки TellMe (через CraftTweaker):</b> введите в чат <button type="button" onclick="window.copyDumpCmd('/ct names', this)" style="background: #141414; color: #66b3ff; border: 1px solid #66b3ff; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 11px; cursor: pointer;">📋 /ct names</button> и загрузите <code style="background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;">.minecraft/crafttweaker.log</code>.</div>
-		</div>
-	</div>
+            <!-- Сворачиваемая памятка -->
+            <div id="modDumpHelpBox" style="display: none; flex-direction: column; gap: 6px; border-top: 1px solid rgba(153,204,255,0.2); padding-top: 8px; font-size: 11.5px; color: #ddd; line-height: 1.45;">
+                <div id="lblModDumpHelp1">1. <b>Лучший способ (с названиями предметов):</b> установите лёгкий мод <a href="https://curseforge.com" target="_blank" style="color: #66b3ff; font-weight: bold;">TellMe (CurseForge)</a>, зайдите в мир и введите в чат команду (клик для копирования):</div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button type="button" onclick="window.copyDumpCmd('/tellme dump-csv items', this)" style="background: #141414; color: #2ecc71; border: 1px solid #2ecc71; padding: 4px 10px; border-radius: 4px; font-family: monospace; font-size: 11.5px; cursor: pointer;">📋 /tellme dump-csv items</button>
+                    <button id="btnCopyTellmeAlt" type="button" onclick="window.copyDumpCmd('/tellme dump items file', this)" style="background: #141414; color: #2ecc71; border: 1px solid rgba(46,204,113,0.5); padding: 4px 10px; border-radius: 4px; font-family: monospace; font-size: 11.5px; cursor: pointer;">📋 /tellme dump items file (альт.)</button>
+                </div>
+                <div id="lblModDumpHelpWhere" style="color: #aaa;">📂 <b>Где искать файл:</b> <code style="background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code></div>
+                <div id="lblModDumpHelp2">2. <b>Без установки TellMe (через CraftTweaker):</b> введите в чат <button type="button" onclick="window.copyDumpCmd('/ct names', this)" style="background: #141414; color: #66b3ff; border: 1px solid #66b3ff; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 11px; cursor: pointer;">📋 /ct names</button> и загрузите <code style="background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;">.minecraft/crafttweaker.log</code>.</div>
+            </div>
+        </div>
 
-		<!-- 5 ВКЛАДОК КАТЕГОРИЙ -->
-		<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;">
-			<button type="button" id="modTab_mods" onclick="window.switchModManagerTab('mods')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid #3498db; background: rgba(52,152,219,0.28); color: #fff; font-weight: bold; font-size: 11.5px; cursor: pointer;">📦 1. Моды (<span id="cntTab_mods">0</span>)</button>
-			<button type="button" id="modTab_ores" onclick="window.switchModManagerTab('ores')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;">⛏️ 2. Руды (<span id="cntTab_ores">0</span>)</button>
-			<button type="button" id="modTab_items" onclick="window.switchModManagerTab('items')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;">🎒 3. Предметы (<span id="cntTab_items">0</span>)</button>
-			<button type="button" id="modTab_misc" onclick="window.switchModManagerTab('misc')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;">🧪 4. Прочее (<span id="cntTab_misc">0</span>)</button>
-			<button type="button" id="modTab_all" onclick="window.switchModManagerTab('all')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;">🔍 5. Все (<span id="cntTab_all">0</span>)</button>
-		</div>
-
+        <!-- 5 ВКЛАДОК КАТЕГОРИЙ -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;">
+            <button type="button" id="modTab_mods" onclick="window.switchModManagerTab('mods')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid #3498db; background: rgba(52,152,219,0.28); color: #fff; font-weight: bold; font-size: 11.5px; cursor: pointer;"><span id="lblModTab_mods">📦 1. Моды</span> (<span id="cntTab_mods">0</span>)</button>
+            <button type="button" id="modTab_ores" onclick="window.switchModManagerTab('ores')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;"><span id="lblModTab_ores">⛏️ 2. Руды</span> (<span id="cntTab_ores">0</span>)</button>
+            <button type="button" id="modTab_items" onclick="window.switchModManagerTab('items')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;"><span id="lblModTab_items">🎒 3. Предметы</span> (<span id="cntTab_items">0</span>)</button>
+            <button type="button" id="modTab_misc" onclick="window.switchModManagerTab('misc')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;"><span id="lblModTab_misc">🧪 4. Прочее</span> (<span id="cntTab_misc">0</span>)</button>
+            <button type="button" id="modTab_all" onclick="window.switchModManagerTab('all')" style="padding: 8px 4px; border-radius: 4px; border: 1px solid rgba(153,204,255,0.3); background: #181818; color: #ccc; font-weight: bold; font-size: 11.5px; cursor: pointer;"><span id="lblModTab_all">🔍 5. Все</span> (<span id="cntTab_all">0</span>)</button>
+        </div>
 
         <!-- КОНТЕНТ ВКЛАДКИ 1: СПИСОК МОДОВ -->
         <div id="modPanel_mods" style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.22); border: 1px solid rgba(153,204,255,0.15); border-radius: 4px; padding: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 12px; color: #ffcc00; font-weight: bold;">Отметьте моды, которые должны участвовать в генерации квестов:</span>
+                <span id="lblModSelectHint" style="font-size: 12px; color: #ffcc00; font-weight: bold;">Отметьте моды, которые должны участвовать в генерации квестов:</span>
                 <div style="display: flex; gap: 6px;">
-                    <button type="button" onclick="window.toggleAllModsState(true)" style="background: #27ae60; color: #fff; border: none; padding: 5px 10px; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer;">☑ Выбрать все моды</button>
-                    <button type="button" onclick="window.toggleAllModsState(false)" style="background: #c0392b; color: #fff; border: none; padding: 5px 10px; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer;">☐ Снять все</button>
+                    <button id="btnModSelectAll" type="button" onclick="window.toggleAllModsState(true)" style="background: #27ae60; color: #fff; border: none; padding: 5px 10px; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer;">☑ Выбрать все моды</button>
+                    <button id="btnModUnselectAll" type="button" onclick="window.toggleAllModsState(false)" style="background: #c0392b; color: #fff; border: none; padding: 5px 10px; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer;">☐ Снять все</button>
                 </div>
             </div>
             <div id="modDumpFilterBox" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px;">
@@ -1166,38 +1165,36 @@ function switchLicenseTab(tab) {
             </div>
         </div>
 
-			<!-- КОНТЕНТ ВКЛАДОК 2, 3, 4, 5: ТАБЛИЦА ПРЕДМЕТОВ С НАСТРОЙКОЙ КВЕСТОВ -->
-			<div id="modPanel_table" style="display: none; flex-direction: column; gap: 6px; flex-grow: 1; overflow: hidden;">
-				<!-- Ряд 1: Поиск (широкий) + Фильтр статуса (Все/Вкл/Откл) -->
-				<div style="display: grid; grid-template-columns: 1fr 130px; gap: 6px;">
-					<input type="text" id="modItemsSearchInput" oninput="window.renderModManagerTable()" placeholder="🔍 Поиск по названию, ID или моду..." style="width: 100%; box-sizing: border-box; background: #111; border: 1px solid rgba(153,204,255,0.4); color: #fff; padding: 7px 10px; border-radius: 4px; font-size: 12px; outline: none; margin: 0;">
-					<select id="modStatusFilterSelect" onchange="window.renderModManagerTable()" style="width: 100%; box-sizing: border-box; background: #111; color: #99ccff; border: 1px solid rgba(153,204,255,0.4); padding: 7px 6px; border-radius: 4px; font-size: 11.5px; font-weight: bold; margin: 0;">
-						<option value="all">👁️ Все</option>
-						<option value="enabled">✅ Вкл.</option>
-						<option value="disabled">❌ Откл.</option>
-					</select>
-				</div>
-
-				<!-- Ряд 2: 5 компактных кнопок в одну линию равными долями -->
-				<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;">
-					<button type="button" onclick="window.autoBalanceModItems()" title="Автоматически подобрать сложность и количество" style="width: 100%; margin: 0; background: #8e44ad; color: #fff; border: none; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">⚡ Авто-баланс</button>
-					<button type="button" onclick="window.toggleAllModItems(true)" style="width: 100%; margin: 0; background: #27ae60; color: #fff; border: none; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">☑ Вкл. все</button>
-					<button type="button" onclick="window.toggleAllModItems(false)" style="width: 100%; margin: 0; background: #c0392b; color: #fff; border: none; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">☐ Снять все</button>
-					<button type="button" onclick="window.exportModManagerPreset()" title="Сохранить ваши галочки и настройки в .json" style="width: 100%; margin: 0; background: #2c3e50; color: #fff; border: 1px solid #3498db; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">💾 Пресет</button>
-					<label title="Загрузить ранее сохранённый .json пресет" style="width: 100%; box-sizing: border-box; margin: 0; background: #2c3e50 !important; color: #ffffff !important; border: 1px solid #3498db; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-						📂 Загр. пресет
-						<input type="file" accept=".json" onchange="window.importModManagerPreset(this)" style="display: none;">
-					</label>
-				</div>
+        <!-- КОНТЕНТ ВКЛАДОК 2, 3, 4, 5: ТАБЛИЦА ПРЕДМЕТОВ -->
+        <div id="modPanel_table" style="display: none; flex-direction: column; gap: 6px; flex-grow: 1; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 1fr 130px; gap: 6px;">
+                <input type="text" id="modItemsSearchInput" oninput="window.renderModManagerTable()" placeholder="🔍 Поиск по названию, ID или моду..." style="width: 100%; box-sizing: border-box; background: #111; border: 1px solid rgba(153,204,255,0.4); color: #fff; padding: 7px 10px; border-radius: 4px; font-size: 12px; outline: none; margin: 0;">
+                <select id="modStatusFilterSelect" onchange="window.renderModManagerTable()" style="width: 100%; box-sizing: border-box; background: #111; color: #99ccff; border: 1px solid rgba(153,204,255,0.4); padding: 7px 6px; border-radius: 4px; font-size: 11.5px; font-weight: bold; margin: 0;">
+                    <option id="optModStatusAll" value="all">👁️ Все</option>
+                    <option id="optModStatusEnabled" value="enabled">✅ Вкл.</option>
+                    <option id="optModStatusDisabled" value="disabled">❌ Откл.</option>
+                </select>
+            </div>
+            <!-- Ряд 2: 5 компактных кнопок в одну линию равными долями -->
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;">
+                <button id="btnModAutoBalance" type="button" onclick="window.autoBalanceModItems()" title="Автоматически подобрать сложность и количество" style="width: 100%; margin: 0; background: #8e44ad; color: #fff; border: none; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">⚡ Авто-баланс</button>
+                <button id="btnModItemsEnableAll" type="button" onclick="window.toggleAllModItems(true)" style="width: 100%; margin: 0; background: #27ae60; color: #fff; border: none; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">☑ Вкл. все</button>
+                <button id="btnModItemsDisableAll" type="button" onclick="window.toggleAllModItems(false)" style="width: 100%; margin: 0; background: #c0392b; color: #fff; border: none; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">☐ Снять все</button>
+                <button id="btnModExportPreset" type="button" onclick="window.exportModManagerPreset()" title="Сохранить ваши галочки и настройки в .json" style="width: 100%; margin: 0; background: #2c3e50; color: #fff; border: 1px solid #3498db; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">💾 Пресет</button>
+                <label id="lblModImportPresetTitle" title="Загрузить ранее сохранённый .json пресет" style="width: 100%; box-sizing: border-box; margin: 0; background: #2c3e50 !important; color: #ffffff !important; border: 1px solid #3498db; padding: 6px 4px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    <span id="lblModImportPreset">📂 Загр. пресет</span>
+                    <input type="file" accept=".json" onchange="window.importModManagerPreset(this)" style="display: none;">
+                </label>
+            </div>
 
             <div style="overflow-y: auto; flex-grow: 1; border: 1px solid rgba(153,204,255,0.15); border-radius: 4px; background: rgba(0,0,0,0.25);">
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
                     <thead style="position: sticky; top: 0; background: #1a1d24; z-index: 5;">
                         <tr style="color: #ffcc00; border-bottom: 2px solid rgba(153,204,255,0.35);">
-                            <th style="padding: 8px; width: 38px; text-align: center;">Вкл.</th>
-                            <th style="padding: 8px;">Предмет (Название и чистый ID)</th>
-                            <th style="padding: 8px; width: 105px;" title="Этап прогрессии для генератора квестов">Сложность</th>
-                            <th style="padding: 8px; width: 70px; text-align: center;" title="Максимальное количество в задании">Макс. шт</th>
+                            <th id="thModEnabled" style="padding: 8px; width: 38px; text-align: center;">Вкл.</th>
+                            <th id="thModItem" style="padding: 8px;">Предмет (Название и чистый ID)</th>
+                            <th id="thModDiff" style="padding: 8px; width: 105px;" title="Этап прогрессии для генератора квестов">Сложность</th>
+                            <th id="thModMax" style="padding: 8px; width: 70px; text-align: center;" title="Максимальное количество в задании">Макс. шт</th>
                         </tr>
                     </thead>
                     <tbody id="modManagerTableBody"></tbody>
@@ -1207,11 +1204,13 @@ function switchLicenseTab(tab) {
 
         <!-- Нижняя панель -->
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-            <span style="font-size: 11px; color: #888;">💡 Совет: задайте «Сложность (Tier)» и «Макс. шт», чтобы генератор сам строил логичную прогрессию по модам.</span>
-            <button type="button" onclick="window.toggleModManagerModal(false)" style="background: #438a5e; color: #fff; border: none; padding: 9px 22px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0;">💾 Применить и закрыть</button>
+            <span id="lblModFooterTip" style="font-size: 11px; color: #888;">💡 Совет: задайте «Сложность (Tier)» и «Макс. шт», чтобы генератор сам строил логичную прогрессию по модам.</span>
+            <button id="btnModApplyClose" type="button" onclick="window.toggleModManagerModal(false)" style="background: #438a5e; color: #fff; border: none; padding: 9px 22px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0;">💾 Применить и закрыть</button>
         </div>
     </div>
 </div>
+
+
 
 <!-- =========================================================================
 [Юпитер  1.0]: МОДАЛЬНОЕ ОКНО СВЯЗЬ С РАЗРАБОТЧИКОМ ПРОЕКТА
@@ -3686,8 +3685,8 @@ window.applyThemeStyles = function() {
     const modalSolid = hexToRgba(c.bg, Math.max(0.95, alpha));
 
     styleTag.innerHTML = `
-        /* Главный контейнер и все внутренние панели (включая блок длины цепочки) */
-        .container, .chain-box, .settings-panel, .id-box, #difficultyContainer, .form-group,
+        /* Главный контейнер и все внутренние панели (включая подложку #settingsPanel::before) */
+        .container, .chain-box, .settings-panel, #settingsPanel::before, .id-box, #difficultyContainer, .form-group,
         .container > div[style*="background: #faf9f5"],
         .container > div[style*="background-color"] {
             background-color: ${panelRgba} !important;
@@ -4374,7 +4373,7 @@ const lng = {
 		task_build: "Собрать", 
         task_tools: "Создать", 
 		task_stats: "Выполнить",
-        title: "🗺️ FTB Quests Генератор заданий — Земля (версия 2.0 - Расширенная)",
+        title: "🗺️ FTB Quests  Генератор заданий — Земля (версия 2.0 - Расширенная)",
 		lblLootColor: "🎨 Цвет:",
 		btnCustomLootMode: "🛠️ Свой выбор",
 		phCustomCrateName: "Название сундука...",
@@ -4603,7 +4602,7 @@ const lng = {
 		th_max: "Max",
 		btnPandora: "🎲 Pandora's Chest",
 		ttlPandoraCount: "Number of random items for Pandora's Chest",
-        title: "🗺️ FTB Quests Quest Generator — Earth (version 2.0)",
+        title: "🗺️ FTB Quests Quest Generator — Earth (Version 2.0 - Extended)",
         chapterLabel: "📝 Quest Chapter Title in-game:",
         chapterPlaceholder: "e.g., Survival, Magic, Mining",
         mcStyleBtn: "🎲 MC Style Name",
@@ -7316,8 +7315,9 @@ window.handleModDumpUpload = function(input) {
 
     const statusEl = document.getElementById('modDumpStatus');
     if (statusEl) {
+        const d = window.getEarth20Dict();
         statusEl.style.color = '#ffcc00';
-        statusEl.innerText = '⏳ Разбор файла ' + file.name + '...';
+        statusEl.innerText = (d.modStatusParsing || '⏳ Разбор файла {file}...').replace('{file}', file.name);
     }
 
     const ignoredMods = new Set(['minecraft', 'ftbquests', 'ftblib', 'itemfilters', 'jei', 'crafttweaker', 'ctgui']);
@@ -7470,21 +7470,7 @@ window.handleModDumpUpload = function(input) {
     reader.readAsText(file, 'UTF-8');
 };
 
-window.disableTechModItems = function() {
-    let disabledCount = 0;
-    window.parsedModDumpItems.forEach(function(it) {
-        const checkStr = (it.id + ' ' + it.name).toLowerCase();
-        if (it.isTech || /(_plant|_crop|spawner|_core|dummy|debug|растение\s|спавнер|ядро)/.test(checkStr)) {
-            if (it.enabled) {
-                it.enabled = false;
-                disabledCount++;
-            }
-        }
-    });
-    window.renderModManagerTable();
-    window.rebuildModdedQuestsPool();
-    alert('🧹 Отключено технических/креативных предметов: ' + disabledCount + ' шт.');
-};
+
 
 
 window.copyDumpCmd = function(cmdText, btn) {
@@ -7760,13 +7746,58 @@ window.rebuildModdedQuestsPool = function() {
     });
     const statusEl = document.getElementById('modDumpStatus');
     if (statusEl && window.parsedModDumpItems.length > 0) {
+        const langKey = (typeof currentLang !== 'undefined' && window.earth20I18n && window.earth20I18n[currentLang]) ? currentLang : 'ru';
+        const d = (window.earth20I18n && window.earth20I18n[langKey]) ? window.earth20I18n[langKey] : null;
         statusEl.style.color = '#2ecc71';
-        statusEl.innerText = '✅ В пуле генерации: ' + window.moddedQuestsPool.length + ' из ' + window.parsedModDumpItems.length + ' модовых предметов.';
+        statusEl.innerText = d && d.modStatusLoaded
+            ? d.modStatusLoaded.replace('{active}', window.moddedQuestsPool.length).replace('{total}', window.parsedModDumpItems.length)
+            : ('✅ В пуле генерации: ' + window.moddedQuestsPool.length + ' из ' + window.parsedModDumpItems.length + ' модовых предметов.');
     }
 };
+
+// Дополняем словарь earth20I18n недостающими ключами для уведомлений
+(function() {
+    if (!window.earth20I18n) return;
+    const extraAlerts = {
+        ru:    { alertTechDisabled: "🧹 Отключено технических/креативных предметов: {count} шт." },
+        en:    { alertTechDisabled: "🧹 Disabled technical/creative items: {count} pcs." },
+        ja:    { alertTechDisabled: "🧹 技術・クリエイティブ用アイテムを無効化しました: {count} 個" },
+        zh_sp: { alertTechDisabled: "🧹 已禁用技术性/创造模式物品：{count} 个" },
+        zh_tr: { alertTechDisabled: "🧹 已停用技術性/創造模式物品：{count} 個" },
+        ko:    { alertTechDisabled: "🧹 기술/크리에이티브 전용 아이템 비활성화됨: {count}개" }
+    };
+    for (const k in extraAlerts) {
+        if (window.earth20I18n[k]) Object.assign(window.earth20I18n[k], extraAlerts[k]);
+    }
+})();
+
+window.getEarth20Dict = function() {
+    const langKey = (typeof currentLang !== 'undefined' && window.earth20I18n && window.earth20I18n[currentLang]) ? currentLang : 'ru';
+    return (window.earth20I18n && window.earth20I18n[langKey]) ? window.earth20I18n[langKey] : {};
+};
+
+window.disableTechModItems = function() {
+    let disabledCount = 0;
+    window.parsedModDumpItems.forEach(function(it) {
+        const checkStr = (it.id + ' ' + it.name).toLowerCase();
+        if (it.isTech || /(_plant|_crop|spawner|_core|dummy|debug|растение\s|спавнер|ядро)/.test(checkStr)) {
+            if (it.enabled) {
+                it.enabled = false;
+                disabledCount++;
+            }
+        }
+    });
+    window.renderModManagerTable();
+    window.rebuildModdedQuestsPool();
+    const d = window.getEarth20Dict();
+    const msg = (d.alertTechDisabled || '🧹 Отключено технических/креативных предметов: {count} шт.').replace('{count}', disabledCount);
+    alert(msg);
+};
+
 window.exportModManagerPreset = function() {
+    const d = window.getEarth20Dict();
     if (!window.parsedModDumpItems || window.parsedModDumpItems.length === 0) {
-        alert('Сначала загрузите файл дампа!');
+        alert(d.alertNoDumpExport || 'Сначала загрузите файл дампа!');
         return;
     }
     const preset = {
@@ -7788,10 +7819,12 @@ window.exportModManagerPreset = function() {
 };
 
 window.importModManagerPreset = function(input) {
+    const d = window.getEarth20Dict();
     const file = input && input.files && input.files[0];
     if (!file) return;
     if (!window.parsedModDumpItems || window.parsedModDumpItems.length === 0) {
-        alert('Сначала загрузите сам файл дампа TellMe/CT, а затем примените к нему пресет!');
+        alert(d.alertNeedDumpFirst || 'Сначала загрузите сам файл дампа TellMe/CT, а затем примените к нему пресет!');
+        input.value = '';
         return;
     }
     const reader = new FileReader();
@@ -7817,13 +7850,15 @@ window.importModManagerPreset = function(input) {
             window.updateModTabCounters();
             window.renderModManagerTable();
             window.rebuildModdedQuestsPool();
-            alert('✅ Пресет успешно применён!');
+            alert(d.alertPresetApplied || '✅ Пресет успешно применён!');
         } catch (err) {
-            alert('❌ Ошибка чтения файла пресета: ' + err.message);
+            alert((d.alertPresetError || '❌ Ошибка чтения файла пресета: ') + err.message);
         }
+        input.value = '';
     };
     reader.readAsText(file, 'UTF-8');
 };
+
 
 // =========================================================================
 // ОБНОВЛЁННЫЙ ГЕНЕРАТОР ЦЕПОЧКИ С УМНОЙ ПРОГРЕССИЕЙ [СОЛНЦЕ 1.8]
@@ -10592,6 +10627,636 @@ window.updateQuestTitle = function(idx, newTitle) {
         if (typeof drawCanvas === 'function') drawCanvas();
     }
 };
+// =========================================================================
+// [ЗЕМЛЯ 2.0]: ПОЛНАЯ ЛОКАЛИЗАЦИЯ МОДУЛЕЙ 2.0 НА ВСЕ 6 ЯЗЫКОВ
+// =========================================================================
+window.earth20I18n = {
+    ru: {
+        topModBtnTitle: "🧬 Менеджер модов и импорт дампа игры",
+        logicOn: "🟢 Вкл (Логика 2.0)",
+        logicOff: "⚪ Выкл (Стандарт 1.7)",
+        lootOn: "🟢 Сундуки Вкл",
+        lootOff: "⚪ Сундуки Выкл",
+        tabClassic: "🎲 Параметры и баланс",
+        tabStory: "📖 Сюжет и Эпохи (Псевдо-ИИ)",
+        storyDesc: "📖 <b>Режим «Сюжет и Эпохи»</b> активирован. Классическая случайная генерация отключена — квесты будут строиться по логическим этапам развития мира (от Дерева до Алмаза и параллельным веткам профессий).",
+        modMgrTitle: "🧪 Менеджер модов и импорт дампа (Экспериментально - Земля 2.0)",
+        modDumpPrompt: "📂 Загрузите дамп TellMe (items.csv), NEI или CraftTweaker (crafttweaker.log):",
+        modStatusDefault: "Файл не загружен. Ванильный Minecraft и технический мусор отсеиваются автоматически.",
+        modStatusParsing: "⏳ Разбор файла {file}...",
+        modStatusLoaded: "✅ В пуле генерации: {active} из {total} модовых предметов.",
+        modDumpHelpBtn: "❓ Инструкция",
+        modDumpUploadBtn: "📁 Выбрать файл дампа",
+        modDumpHelp1: "1. <b>Лучший способ (с названиями предметов):</b> установите лёгкий мод <a href=\"https://www.curseforge.com/minecraft/mc-mods/tellme\" target=\"_blank\" style=\"color: #66b3ff; font-weight: bold;\">TellMe (CurseForge)</a>, зайдите в мир и введите в чат команду (клик для копирования):",
+        modCopyTellmeAlt: "📋 /tellme dump items file (альт.)",
+        modDumpHelpWhere: "📂 <b>Где искать файл:</b> <code style=\"background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;\">.minecraft/config/tellme/items-csv_....csv</code>",
+        modDumpHelp2: "2. <b>Без установки TellMe (через CraftTweaker):</b> введите в чат <button type=\"button\" onclick=\"window.copyDumpCmd('/ct names', this)\" style=\"background: #141414; color: #66b3ff; border: 1px solid #66b3ff; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 11px; cursor: pointer;\">📋 /ct names</button> и загрузите <code style=\"background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;\">.minecraft/crafttweaker.log</code>.",
+        modCopied: "✅ Скопировано!",
+        tabMods: "📦 1. Моды",
+        tabOres: "⛏️ 2. Руды",
+        tabItems: "🎒 3. Предметы",
+        tabMisc: "🧪 4. Прочее",
+        tabAll: "🔍 5. Все",
+        modSelectHint: "Отметьте моды, которые должны участвовать в генерации квестов:",
+        modSelectAll: "☑ Выбрать все моды",
+        modUnselectAll: "☐ Снять все",
+        modEmptyList: "Загрузите файл дампа, чтобы увидеть список модов...",
+        modSearchPh: "🔍 Поиск по названию, ID или моду...",
+        statusAll: "👁️ Все",
+        statusEnabled: "✅ Вкл.",
+        statusDisabled: "❌ Откл.",
+        btnAutoBalance: "⚡ Авто-баланс",
+        ttlAutoBalance: "Автоматически подобрать сложность и количество",
+        btnItemsEnableAll: "☑ Вкл. все",
+        btnItemsDisableAll: "☐ Снять все",
+        btnExportPreset: "💾 Пресет",
+        ttlExportPreset: "Сохранить ваши галочки и настройки в .json",
+        btnImportPreset: "📂 Загр. пресет",
+        ttlImportPreset: "Загрузить ранее сохранённый .json пресет",
+        thEnabled: "Вкл.",
+        thItem: "Предмет (Название и чистый ID)",
+        thDiff: "Сложность",
+        ttlThDiff: "Этап прогрессии для генератора квестов",
+        thMax: "Макс. шт",
+        ttlThMax: "Максимальное количество в задании",
+        tableLimitMsg: "Показаны первые 300 совпадений. Уточните запрос в поиске выше...",
+        tableEmptyMsg: "В этой вкладке нет предметов (или отключены соответствующие моды).",
+        footerTip: "💡 Совет: задайте «Сложность (Tier)» и «Макс. шт», чтобы генератор сам строил логичную прогрессию по модам.",
+        btnApplyClose: "💾 Применить и закрыть",
+        alertNeedDumpFirst: "Сначала загрузите сам файл дампа TellMe/CT, а затем примените к нему пресет!",
+        alertPresetApplied: "✅ Пресет успешно применён!",
+        alertPresetError: "❌ Ошибка чтения файла пресета: ",
+        alertNoDumpExport: "Сначала загрузите файл дампа!"
+    },
+    en: {
+        topModBtnTitle: "🧬 Mod Manager & Game Dump Importer",
+        logicOn: "🟢 On (Logic 2.0)",
+        logicOff: "⚪ Off (Legacy 1.7)",
+        lootOn: "🟢 Crates On",
+        lootOff: "⚪ Crates Off",
+        tabClassic: "🎲 Parameters & Balance",
+        tabStory: "📖 Story & Eras (Pseudo-AI)",
+        storyDesc: "📖 <b>Story & Eras Mode</b> is active. Classic random generation is disabled — quests will follow logical world progression stages (from Wood to Diamond and parallel profession branches).",
+        modMgrTitle: "🧪 Mod Manager & Dump Importer (Experimental - Earth 2.0)",
+        modDumpPrompt: "📂 Upload a TellMe (items.csv), NEI, or CraftTweaker (crafttweaker.log) dump:",
+        modStatusDefault: "No file loaded. Vanilla Minecraft and technical junk are filtered out automatically.",
+        modStatusParsing: "⏳ Parsing file {file}...",
+        modStatusLoaded: "✅ Active in pool: {active} of {total} modded items.",
+        modDumpHelpBtn: "❓ Guide",
+        modDumpUploadBtn: "📁 Select Dump File",
+        modDumpHelp1: "1. <b>Best method (with localized item names):</b> install the lightweight <a href=\"https://www.curseforge.com/minecraft/mc-mods/tellme\" target=\"_blank\" style=\"color: #66b3ff; font-weight: bold;\">TellMe (CurseForge)</a> mod, enter a world, and run in chat (click to copy):",
+        modCopyTellmeAlt: "📋 /tellme dump items file (alt.)",
+        modDumpHelpWhere: "📂 <b>Where to find the file:</b> <code style=\"background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;\">.minecraft/config/tellme/items-csv_....csv</code>",
+        modDumpHelp2: "2. <b>Without TellMe (via CraftTweaker):</b> run <button type=\"button\" onclick=\"window.copyDumpCmd('/ct names', this)\" style=\"background: #141414; color: #66b3ff; border: 1px solid #66b3ff; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 11px; cursor: pointer;\">📋 /ct names</button> in chat and upload <code style=\"background:#111; padding:2px 5px; border-radius:3px; color:#ffcc00;\">.minecraft/crafttweaker.log</code>.",
+        modCopied: "✅ Copied!",
+        tabMods: "📦 1. Mods",
+        tabOres: "⛏️ 2. Ores",
+        tabItems: "🎒 3. Items",
+        tabMisc: "🧪 4. Misc",
+        tabAll: "🔍 5. All",
+        modSelectHint: "Check the mods to include in quest generation:",
+        modSelectAll: "☑ Select All Mods",
+        modUnselectAll: "☐ Unselect All",
+        modEmptyList: "Upload a dump file to view the list of mods...",
+        modSearchPh: "🔍 Search by name, ID, or mod...",
+        statusAll: "👁️ All",
+        statusEnabled: "✅ Enabled",
+        statusDisabled: "❌ Disabled",
+        btnAutoBalance: "⚡ Auto-Balance",
+        ttlAutoBalance: "Automatically assign difficulty tier and item count",
+        btnItemsEnableAll: "☑ Enable All",
+        btnItemsDisableAll: "☐ Disable All",
+        btnExportPreset: "💾 Preset",
+        ttlExportPreset: "Save your checkboxes and settings to .json",
+        btnImportPreset: "📂 Load Preset",
+        ttlImportPreset: "Load a previously saved .json preset",
+        thEnabled: "On",
+        thItem: "Item (Name & Clean ID)",
+        thDiff: "Difficulty",
+        ttlThDiff: "Progression stage for quest generator",
+        thMax: "Max Qty",
+        ttlThMax: "Maximum item count per quest",
+        tableLimitMsg: "Showing first 300 matches. Refine your search above...",
+        tableEmptyMsg: "No items in this tab (or corresponding mods are disabled).",
+        footerTip: "💡 Tip: Set 'Difficulty (Tier)' and 'Max Qty' so the generator builds logical mod progression.",
+        btnApplyClose: "💾 Apply & Close",
+        alertNeedDumpFirst: "Please upload the TellMe/CT dump file first, then apply the preset!",
+        alertPresetApplied: "✅ Preset applied successfully!",
+        alertPresetError: "❌ Error reading preset file: ",
+        alertNoDumpExport: "Please upload a dump file first!"
+    },
+        ja: {
+        topModBtnTitle: "🧬 Modマネージャー＆ゲームダンプ読込",
+        logicOn: "🟢 オン (ロジック 2.0)",
+        logicOff: "⚪ オフ (標準 1.7)",
+        lootOn: "🟢 ルート箱 オン",
+        lootOff: "⚪ ルート箱 オフ",
+        tabClassic: "🎲 パラメータとバランス",
+        tabStory: "📖 ストーリーと時代 (疑似AI)",
+        storyDesc: "📖 「ストーリーと時代」モードが有効です。通常のランダム生成は無効化され、世界の発展段階に沿ってクエストが構築されます。",
+        modMgrTitle: "🧪 Modマネージャー＆ダンプ読込 (実験的機能 - 地球 2.0)",
+        modDumpPrompt: "📂 TellMe (items.csv)、NEI、または CraftTweaker (crafttweaker.log) のダンプを読み込み:",
+        modStatusDefault: "ファイル未読込。バニラMinecraftや技術用ブロックは自動的に除外されます。",
+        modStatusParsing: "⏳ ファイル {file} を解析中...",
+        modStatusLoaded: "✅ 生成プール有効: {total} 個中 {active} 個のModアイテム",
+        modDumpHelpBtn: "❓ 使い方",
+        modDumpUploadBtn: "📁 ダンプファイルを選択",
+        modCopyTellmeAlt: "📋 /tellme dump items file (別形式)",
+        modCopied: "✅ コピー完了！",
+        tabMods: "📦 1. Mod一覧",
+        tabOres: "⛏️ 2. 鉱石",
+        tabItems: "🎒 3. アイテム",
+        tabMisc: "🧪 4. その他",
+        tabAll: "🔍 5. すべて",
+        modSelectHint: "クエスト生成に含めるModにチェックを入れてください:",
+        modSelectAll: "☑ すべて選択",
+        modUnselectAll: "☐ すべて解除",
+        modEmptyList: "ダンプファイルを読み込むとMod一覧が表示されます...",
+        modSearchPh: "🔍 名前、ID、Mod名で検索...",
+        statusAll: "👁️ すべて",
+        statusEnabled: "✅ 有効",
+        statusDisabled: "❌ 無効",
+        btnAutoBalance: "⚡ 自動バランス",
+        ttlAutoBalance: "難易度と最大数量を自動で割り当て",
+        btnItemsEnableAll: "☑ すべて有効",
+        btnItemsDisableAll: "☐ すべて解除",
+        btnExportPreset: "💾 プリセット保存",
+        ttlExportPreset: "現在のチェックと設定を .json に保存",
+        btnImportPreset: "📂 プリセット読込",
+        ttlImportPreset: "保存済みの .json プリセットを読み込む",
+        thEnabled: "有効",
+        thItem: "アイテム (表示名とクリーンID)",
+        thDiff: "難易度",
+        ttlThDiff: "ジェネレーター用の進行段階",
+        thMax: "最大数",
+        ttlThMax: "1クエストあたりの最大要求数",
+        tableLimitMsg: "最初の300件を表示しています。上の検索欄で絞り込んでください...",
+        tableEmptyMsg: "このタブにアイテムがありません（または該当Modが無効です）。",
+        footerTip: "💡 ヒント: 「難易度」と「最大数」を設定すると、Modの論理的な進行ルートが自動生成されます。",
+        btnApplyClose: "💾 適用して閉じる",
+        alertNeedDumpFirst: "先にTellMe/CTのダンプファイルを読み込んでからプリセットを適用してください！",
+        alertPresetApplied: "✅ プリセットを適用しました！",
+        alertPresetError: "❌ プリセットファイルの読み込みエラー: ",
+        alertNoDumpExport: "先にダンプファイルを読み込んでください！"
+    },
+    zh_sp: {
+        topModBtnTitle: "🧬 模组管理器与游戏导出文件解析",
+        logicOn: "🟢 开启 (逻辑 2.0)",
+        logicOff: "⚪ 关闭 (标准 1.7)",
+        lootOn: "🟢 战利品箱 开启",
+        lootOff: "⚪ 战利品箱 关闭",
+        tabClassic: "🎲 参数与平衡",
+        tabStory: "📖 剧情与时代 (伪AI)",
+        storyDesc: "📖 “剧情与时代”模式已激活。经典随机生成已停用——任务将按照世界发展的逻辑阶段进行构建。",
+        modMgrTitle: "🧪 模组管理器与转储导入 (实验性 - 地球 2.0)",
+        modDumpPrompt: "📂 上传 TellMe (items.csv)、NEI 或 CraftTweaker (crafttweaker.log) 导出文件:",
+        modStatusDefault: "尚未加载文件。原版 Minecraft 及技术性废料方块将自动过滤。",
+        modStatusParsing: "⏳ 正在解析文件 {file}...",
+        modStatusLoaded: "✅ 已加入生成池：{active} / {total} 个模组物品。",
+        modDumpHelpBtn: "❓ 获取教程",
+        modDumpUploadBtn: "📁 选择导出文件",
+        modCopyTellmeAlt: "📋 /tellme dump items file (备用)",
+        modCopied: "✅ 已复制！",
+        tabMods: "📦 1. 模组",
+        tabOres: "⛏️ 2. 矿石",
+        tabItems: "🎒 3. 物品",
+        tabMisc: "🧪 4. 其他",
+        tabAll: "🔍 5. 全部",
+        modSelectHint: "勾选需要参与任务生成的模组：",
+        modSelectAll: "☑ 全选模组",
+        modUnselectAll: "☐ 取消全选",
+        modEmptyList: "请先加载导出文件以查看模组列表...",
+        modSearchPh: "🔍 按名称、ID 或模组搜索...",
+        statusAll: "👁️ 全部",
+        statusEnabled: "✅ 已启用",
+        statusDisabled: "❌ 已禁用",
+        btnAutoBalance: "⚡ 自动平衡",
+        ttlAutoBalance: "自动匹配难度等级与最大数量",
+        btnItemsEnableAll: "☑ 全部启用",
+        btnItemsDisableAll: "☐ 全部取消",
+        btnExportPreset: "💾 保存预设",
+        ttlExportPreset: "将当前勾选与配置保存为 .json",
+        btnImportPreset: "📂 加载预设",
+        ttlImportPreset: "加载之前保存的 .json 预设",
+        thEnabled: "启用",
+        thItem: "物品 (名称与纯净 ID)",
+        thDiff: "难度",
+        ttlThDiff: "任务生成器的递进阶段",
+        thMax: "最大数量",
+        ttlThMax: "单个任务的最大需求数量",
+        tableLimitMsg: "仅显示前 300 条匹配项，请在上方搜索框进一步筛选...",
+        tableEmptyMsg: "此分类下暂无物品（或对应模组已被取消勾选）。",
+        footerTip: "💡 提示：设置“难度”与“最大数量”后，生成器将自动构建合理的模组递进路线。",
+        btnApplyClose: "💾 应用并关闭",
+        alertNeedDumpFirst: "请先上传 TellMe/CT 导出文件，然后再应用预设！",
+        alertPresetApplied: "✅ 预设已成功应用！",
+        alertPresetError: "❌ 读取预设文件出错：",
+        alertNoDumpExport: "请先加载导出文件！"
+    },
+    zh_tr: {
+        topModBtnTitle: "🧬 模組管理器與遊戲匯出檔解析",
+        logicOn: "🟢 開啟 (邏輯 2.0)",
+        logicOff: "⚪ 關閉 (標準 1.7)",
+        lootOn: "🟢 戰利品箱 開啟",
+        lootOff: "⚪ 戰利品箱 關閉",
+        tabClassic: "🎲 參數與平衡",
+        tabStory: "📖 劇情與時代 (偽AI)",
+        storyDesc: "📖 「劇情與時代」模式已啟用。經典隨機生成已停用——任務將按照世界發展的邏輯階段進行建構。",
+        modMgrTitle: "🧪 模組管理器與轉儲匯入 (實驗性 - 地球 2.0)",
+        modDumpPrompt: "📂 上傳 TellMe (items.csv)、NEI 或 CraftTweaker (crafttweaker.log) 匯出檔案:",
+        modStatusDefault: "尚未載入檔案。原版 Minecraft 及技術性廢料方塊將自動過濾。",
+        modStatusParsing: "⏳ 正在解析檔案 {file}...",
+        modStatusLoaded: "✅ 已加入生成池：{active} / {total} 個模組物品。",
+        modDumpHelpBtn: "❓ 取得教學",
+        modDumpUploadBtn: "📁 選擇匯出檔案",
+        modCopyTellmeAlt: "📋 /tellme dump items file (備用)",
+        modCopied: "✅ 已複製！",
+        tabMods: "📦 1. 模組",
+        tabOres: "⛏️ 2. 礦石",
+        tabItems: "🎒 3. 物品",
+        tabMisc: "🧪 4. 其他",
+        tabAll: "🔍 5. 全部",
+        modSelectHint: "勾選需要參與任務生成的模組：",
+        modSelectAll: "☑ 全選模組",
+        modUnselectAll: "☐ 取消全選",
+        modEmptyList: "請先載入匯出檔案以檢視模組列表...",
+        modSearchPh: "🔍 依名稱、ID 或模組搜尋...",
+        statusAll: "👁️ 全部",
+        statusEnabled: "✅ 已啟用",
+        statusDisabled: "❌ 已停用",
+        btnAutoBalance: "⚡ 自動平衡",
+        ttlAutoBalance: "自動匹配難度等級與最大數量",
+        btnItemsEnableAll: "☑ 全部啟用",
+        btnItemsDisableAll: "☐ 全部取消",
+        btnExportPreset: "💾 儲存預設",
+        ttlExportPreset: "將目前勾選與設定儲存為 .json",
+        btnImportPreset: "📂 載入預設",
+        ttlImportPreset: "載入先前儲存的 .json 預設",
+        thEnabled: "啟用",
+        thItem: "物品 (名稱與純淨 ID)",
+        thDiff: "難度",
+        ttlThDiff: "任務生成器的遞進階段",
+        thMax: "最大數量",
+        ttlThMax: "單一任務的最大需求數量",
+        tableLimitMsg: "僅顯示前 300 筆符合項目，請在上方搜尋框進一步篩選...",
+        tableEmptyMsg: "此分類下暫無物品（或對應模組已被取消勾選）。",
+        footerTip: "💡 提示：設定「難度」與「最大數量」後，生成器將自動建構合理的模組遞進路線。",
+        btnApplyClose: "💾 套用並關閉",
+        alertNeedDumpFirst: "請先上傳 TellMe/CT 匯出檔案，然後再套用預設！",
+        alertPresetApplied: "✅ 預設已成功套用！",
+        alertPresetError: "❌ 讀取預設檔案發生錯誤：",
+        alertNoDumpExport: "請先載入匯出檔案！"
+    },
+    ko: {
+        topModBtnTitle: "🧬 모드 관리자 및 게임 덤프 가져오기",
+        logicOn: "🟢 켜짐 (로직 2.0)",
+        logicOff: "⚪ 꺼짐 (표준 1.7)",
+        lootOn: "🟢 전리품 상자 켜짐",
+        lootOff: "⚪ 전리품 상자 꺼짐",
+        tabClassic: "🎲 파라미터 및 밸런스",
+        tabStory: "📖 스토리 및 시대 (의사 AI)",
+        storyDesc: "📖 «스토리 및 시대» 모드가 활성화되었습니다. 기존 무작위 생성은 비활성화되며, 세계 발전의 논리적 단계에 따라 퀘스트가 구성됩니다.",
+        modMgrTitle: "🧪 모드 관리자 및 덤프 가져오기 (실험적 기능 - 지구 2.0)",
+        modDumpPrompt: "📂 TellMe (items.csv), NEI 또는 CraftTweaker (crafttweaker.log) 덤프 파일 업로드:",
+        modStatusDefault: "파일이 로드되지 않았습니다. 바닐라 마인크래프트 및 기술용 블록은 자동으로 제외됩니다.",
+        modStatusParsing: "⏳ 파일 {file} 분석 중...",
+        modStatusLoaded: "✅ 생성 풀에 포함됨: {total}개 중 {active}개의 모드 아이템.",
+        modDumpHelpBtn: "❓ 사용법",
+        modDumpUploadBtn: "📁 덤프 파일 선택",
+        modCopyTellmeAlt: "📋 /tellme dump items file (대체)",
+        modCopied: "✅ 복사됨!",
+        tabMods: "📦 1. 모드",
+        tabOres: "⛏️ 2. 광석",
+        tabItems: "🎒 3. 아이템",
+        tabMisc: "🧪 4. 기타",
+        tabAll: "🔍 5. 전체",
+        modSelectHint: "퀘스트 생성에 포함할 모드를 선택하세요:",
+        modSelectAll: "☑ 모든 모드 선택",
+        modUnselectAll: "☐ 모두 해제",
+        modEmptyList: "덤프 파일을 업로드하면 모드 목록이 표시됩니다...",
+        modSearchPh: "🔍 이름, ID 또는 모드로 검색...",
+        statusAll: "👁️ 전체",
+        statusEnabled: "✅ 활성",
+        statusDisabled: "❌ 비활성",
+        btnAutoBalance: "⚡ 자동 밸런스",
+        ttlAutoBalance: "난이도 및 최대 수량 자동 배정",
+        btnItemsEnableAll: "☑ 모두 켜기",
+        btnItemsDisableAll: "☐ 모두 끄기",
+        btnExportPreset: "💾 프리셋 저장",
+        ttlExportPreset: "현재 체크 상태와 설정을 .json 파일로 저장",
+        btnImportPreset: "📂 프리셋 불러오기",
+        ttlImportPreset: "이전에 저장한 .json 프리셋 불러오기",
+        thEnabled: "활성",
+        thItem: "아이템 (이름 및 순수 ID)",
+        thDiff: "난이도",
+        ttlThDiff: "퀘스트 생성기용 진행 단계",
+        thMax: "최대 수량",
+        ttlThMax: "퀘스트당 최대 요구 수량",
+        tableLimitMsg: "처음 300개의 일치 항목만 표시됩니다. 위 검색창에서 더 자세히 검색하세요...",
+        tableEmptyMsg: "이 탭에 아이템이 없습니다 (또는 해당 모드가 비활성화되어 있습니다).",
+        footerTip: "💡 팁: «난이도»와 «최대 수량»을 설정하면 생성기가 모드에 맞춰 논리적인 진행 트리를 자동으로 구성합니다.",
+        btnApplyClose: "💾 적용 및 닫기",
+        alertNeedDumpFirst: "먼저 TellMe/CT 덤프 파일을 업로드한 다음 프리셋을 적용해 주세요!",
+        alertPresetApplied: "✅ 프리셋이 성공적으로 적용되었습니다!",
+        alertPresetError: "❌ 프리셋 파일 읽기 오류: ",
+        alertNoDumpExport: "먼저 덤프 파일을 업로드해 주세요!"
+    }
+};
+// =========================================================================
+// [ЗЕМЛЯ 2.0]: АВТО-ПРИВЯЗКА ID И ПЕРЕВОД ОКНА МЕНЕДЖЕРА МОДОВ (6 ЯЗЫКОВ)
+// =========================================================================
+window.bindEarth20Ids = function() {
+    const modal = document.getElementById('modManagerModal');
+    if (!modal || modal.dataset.idsBound) return;
+    modal.dataset.idsBound = '1';
+
+    const h3 = modal.querySelector('h3');
+    if (h3) h3.id = 'lblModMgrTitle';
+
+    const promptEl = modal.querySelector('div[style*="font-size: 12.5px"]');
+    if (promptEl) promptEl.id = 'lblModDumpPrompt';
+
+    const helpBtn = modal.querySelector('button[onclick*="modDumpHelpBox"]');
+    if (helpBtn) helpBtn.id = 'btnModDumpHelp';
+
+    const uploadLbl = modal.querySelector('label[style*="background: #2980b9"]');
+    if (uploadLbl && uploadLbl.firstChild && uploadLbl.firstChild.nodeType === 3) {
+        const sp = document.createElement('span');
+        sp.id = 'lblModDumpUploadBtn';
+        sp.innerText = uploadLbl.firstChild.textContent.trim();
+        uploadLbl.replaceChild(sp, uploadLbl.firstChild);
+    }
+
+    const altBtn = modal.querySelector('button[onclick*="dump items file"]');
+    if (altBtn) altBtn.id = 'btnCopyTellmeAlt';
+
+    ['mods', 'ores', 'items', 'misc', 'all'].forEach(t => {
+        const tabBtn = document.getElementById('modTab_' + t);
+        if (tabBtn && tabBtn.firstChild && tabBtn.firstChild.nodeType === 3) {
+            const sp = document.createElement('span');
+            sp.id = 'lblModTab_' + t;
+            sp.innerText = tabBtn.firstChild.textContent.replace(/\(\s*$/, '').trim();
+            tabBtn.insertBefore(sp, tabBtn.firstChild);
+            // Удаляем старый текстовый узел, оставляя " (" перед счетчиком
+            const nextNode = sp.nextSibling;
+            if (nextNode && nextNode.nodeType === 3) nextNode.textContent = ' (';
+        }
+    });
+
+    const hintSpan = document.querySelector('#modPanel_mods span[style*="color: #ffcc00"]');
+    if (hintSpan) hintSpan.id = 'lblModSelectHint';
+
+    const selAllBtn = document.querySelector('button[onclick*="toggleAllModsState(true)"]');
+    if (selAllBtn) selAllBtn.id = 'btnModSelectAll';
+
+    const unselAllBtn = document.querySelector('button[onclick*="toggleAllModsState(false)"]');
+    if (unselAllBtn) unselAllBtn.id = 'btnModUnselectAll';
+
+    const emptyBox = document.querySelector('#modDumpFilterBox > div');
+    if (emptyBox) emptyBox.id = 'lblModEmptyList';
+
+    const stSel = document.getElementById('modStatusFilterSelect');
+    if (stSel && stSel.options.length >= 3) {
+        stSel.options[0].id = 'optModStatusAll';
+        stSel.options[1].id = 'optModStatusEnabled';
+        stSel.options[2].id = 'optModStatusDisabled';
+    }
+
+    const autoBalBtn = document.querySelector('button[onclick*="autoBalanceModItems"]');
+    if (autoBalBtn) autoBalBtn.id = 'btnModAutoBalance';
+
+    const enAllBtn = document.querySelector('button[onclick*="toggleAllModItems(true)"]');
+    if (enAllBtn) enAllBtn.id = 'btnModItemsEnableAll';
+
+    const disAllBtn = document.querySelector('button[onclick*="toggleAllModItems(false)"]');
+    if (disAllBtn) disAllBtn.id = 'btnModItemsDisableAll';
+
+    const expBtn = document.querySelector('button[onclick*="exportModManagerPreset"]');
+    if (expBtn) expBtn.id = 'btnModExportPreset';
+
+    const impLbl = document.querySelector('#modPanel_table label');
+    if (impLbl) {
+        impLbl.id = 'lblModImportPresetTitle';
+        if (impLbl.firstChild && impLbl.firstChild.nodeType === 3) {
+            const sp = document.createElement('span');
+            sp.id = 'lblModImportPreset';
+            sp.innerText = impLbl.firstChild.textContent.trim();
+            impLbl.replaceChild(sp, impLbl.firstChild);
+        }
+    }
+
+    const ths = modal.querySelectorAll('thead th');
+    if (ths.length >= 4) {
+        ths[0].id = 'thModEnabled';
+        ths[1].id = 'thModItem';
+        ths[2].id = 'thModDiff';
+        ths[3].id = 'thModMax';
+    }
+
+    const tipSpan = modal.querySelector('span[style*="color: #888"]');
+    if (tipSpan) tipSpan.id = 'lblModFooterTip';
+
+    const closeBtn = modal.querySelector('button[onclick*="toggleModManagerModal(false)"][style*="background: #438a5e"]');
+    if (closeBtn) closeBtn.id = 'btnModApplyClose';
+};
+
+window.applyEarth20Translations = function() {
+    window.bindEarth20Ids();
+    const langKey = (typeof currentLang !== 'undefined' && window.earth20I18n && window.earth20I18n[currentLang]) ? currentLang : 'ru';
+    const d = (window.earth20I18n && window.earth20I18n[langKey]) ? window.earth20I18n[langKey] : null;
+    if (!d) return;
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerText = val; };
+    const setTtl = (id, val) => { const el = document.getElementById(id); if (el && val) el.title = val; };
+
+    setTtl('btnModManagerModal', d.topModBtnTitle);
+
+    const btnLogic = document.getElementById('btnToggleLogicModule');
+    if (btnLogic) {
+        const isLogicOn = !window.moduleStates || window.moduleStates.logic !== false;
+        btnLogic.innerText = isLogicOn ? d.logicOn : d.logicOff;
+    }
+
+    const btnLoot = document.getElementById('btnToggleLootModule');
+    if (btnLoot) {
+        const isLootOn = !window.moduleStates || window.moduleStates.loot !== false;
+        btnLoot.innerText = isLootOn ? d.lootOn : d.lootOff;
+    }
+
+    setTxt('tabLogicClassic', d.tabClassic);
+    setTxt('tabLogicStory', d.tabStory);
+    setTxt('storyTabPlaceholder', d.storyDesc);
+
+    setTxt('lblModMgrTitle', d.modMgrTitle);
+    setTxt('lblModDumpPrompt', d.modDumpPrompt);
+
+    const statusEl = document.getElementById('modDumpStatus');
+    if (statusEl) {
+        if (!window.parsedModDumpItems || window.parsedModDumpItems.length === 0) {
+            statusEl.innerText = d.modStatusDefault;
+        } else {
+            const activeCnt = Array.isArray(window.moddedQuestsPool) ? window.moddedQuestsPool.length : 0;
+            statusEl.innerText = d.modStatusLoaded
+                .replace('{active}', activeCnt)
+                .replace('{total}', window.parsedModDumpItems.length);
+        }
+    }
+
+    setTxt('btnModDumpHelp', d.modDumpHelpBtn);
+    setTxt('lblModDumpUploadBtn', d.modDumpUploadBtn);
+    setTxt('btnCopyTellmeAlt', d.modCopyTellmeAlt);
+
+    setTxt('lblModTab_mods', d.tabMods);
+    setTxt('lblModTab_ores', d.tabOres);
+    setTxt('lblModTab_items', d.tabItems);
+    setTxt('lblModTab_misc', d.tabMisc);
+    setTxt('lblModTab_all', d.tabAll);
+
+    setTxt('lblModSelectHint', d.modSelectHint);
+    setTxt('btnModSelectAll', d.modSelectAll);
+    setTxt('btnModUnselectAll', d.modUnselectAll);
+    setTxt('lblModEmptyList', d.modEmptyList);
+
+    const searchInp = document.getElementById('modItemsSearchInput');
+    if (searchInp) searchInp.placeholder = d.modSearchPh;
+
+    setTxt('optModStatusAll', d.statusAll);
+    setTxt('optModStatusEnabled', d.statusEnabled);
+    setTxt('optModStatusDisabled', d.statusDisabled);
+
+    setTxt('btnModAutoBalance', d.btnAutoBalance);
+    setTtl('btnModAutoBalance', d.ttlAutoBalance);
+    setTxt('btnModItemsEnableAll', d.btnItemsEnableAll);
+    setTxt('btnModItemsDisableAll', d.btnItemsDisableAll);
+    setTxt('btnModExportPreset', d.btnExportPreset);
+    setTtl('btnModExportPreset', d.ttlExportPreset);
+    setTxt('lblModImportPreset', d.btnImportPreset);
+    setTtl('lblModImportPresetTitle', d.ttlImportPreset);
+
+    setTxt('thModEnabled', d.thEnabled);
+    setTxt('thModItem', d.thItem);
+    setTxt('thModDiff', d.thDiff);
+    setTtl('thModDiff', d.ttlThDiff);
+    setTxt('thModMax', d.thMax);
+    setTtl('thModMax', d.ttlThMax);
+
+    setTxt('lblModFooterTip', d.footerTip);
+    setTxt('btnModApplyClose', d.btnApplyClose);
+};
+
+// Оборачиваем открытие окна Менеджера модов, чтобы перевод применялся всегда при клике на 🧬
+const _origToggleModMgr = window.toggleModManagerModal;
+window.toggleModManagerModal = function(show) {
+    if (typeof _origToggleModMgr === 'function') _origToggleModMgr(show);
+    if (show) window.applyEarth20Translations();
+};
+
+// Оборачиваем setLanguage, чтобы перевод срабатывал при клике на любой флажок
+if (typeof window.setLanguage === 'function') {
+    const _origSetLangEarth = window.setLanguage;
+    window.setLanguage = function(lang) {
+        _origSetLangEarth(lang);
+        window.applyEarth20Translations();
+    };
+}
+
+// Запускаем сразу и после загрузки DOM
+setTimeout(() => { window.applyEarth20Translations(); }, 300);
+// =========================================================================
+// [ЗЕМЛЯ 2.0]: ДОПОЛНЕНИЕ ПЕРЕВОДА ИНСТРУКЦИИ, КНОПОК ЗАГРУЗКИ И ПУСТОЙ ТАБЛИЦЫ
+// =========================================================================
+window.earth20HelpHtml = {
+    ru: [
+        '1. <b>Лучший способ (с названиями предметов):</b> установите лёгкий мод <a href="https://curseforge.com" target="_blank" style="color:#66b3ff;font-weight:bold;">TellMe (CurseForge)</a>, зайдите в мир и введите в чат команду (клик для копирования):',
+        '📂 <b>Где искать файл:</b> <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code>',
+        '2. <b>Без установки TellMe (через CraftTweaker):</b> введите в чат <button type="button" onclick="window.copyDumpCmd(\'/ct names\', this)" style="background:#141414;color:#66b3ff;border:1px solid #66b3ff;padding:2px 8px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;">📋 /ct names</button> и загрузите <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/crafttweaker.log</code>.'
+    ],
+    en: [
+        '1. <b>Best method (with item names):</b> install the lightweight <a href="https://curseforge.com" target="_blank" style="color:#66b3ff;font-weight:bold;">TellMe (CurseForge)</a> mod, enter a world, and run in chat (click to copy):',
+        '📂 <b>Where to find the file:</b> <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code>',
+        '2. <b>Without TellMe (via CraftTweaker):</b> run <button type="button" onclick="window.copyDumpCmd(\'/ct names\', this)" style="background:#141414;color:#66b3ff;border:1px solid #66b3ff;padding:2px 8px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;">📋 /ct names</button> in chat and upload <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/crafttweaker.log</code>.'
+    ],
+    ja: [
+        '1. <b>おすすめの方法（アイテム表示名付き）:</b> 軽量Mod <a href="https://curseforge.com" target="_blank" style="color:#66b3ff;font-weight:bold;">TellMe (CurseForge)</a> を導入し、ワールド内でコマンドを実行（クリックでコピー）:',
+        '📂 <b>ファイルの場所:</b> <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code>',
+        '2. <b>TellMeなしの場合（CraftTweaker経由）:</b> <button type="button" onclick="window.copyDumpCmd(\'/ct names\', this)" style="background:#141414;color:#66b3ff;border:1px solid #66b3ff;padding:2px 8px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;">📋 /ct names</button> を実行し <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/crafttweaker.log</code> を読み込みます。'
+    ],
+    zh_sp: [
+        '1. <b>最佳方式（带物品显示名称）：</b>安装轻量模组 <a href="https://curseforge.com" target="_blank" style="color:#66b3ff;font-weight:bold;">TellMe (CurseForge)</a>，进入存档并在聊天框输入命令（点击复制）：',
+        '📂 <b>文件位置：</b> <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code>',
+        '2. <b>不安装 TellMe（通过 CraftTweaker）：</b>输入 <button type="button" onclick="window.copyDumpCmd(\'/ct names\', this)" style="background:#141414;color:#66b3ff;border:1px solid #66b3ff;padding:2px 8px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;">📋 /ct names</button> 并上传 <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/crafttweaker.log</code>。'
+    ],
+    zh_tr: [
+        '1. <b>最佳方式（附帶物品顯示名稱）：</b>安裝輕量模組 <a href="https://curseforge.com" target="_blank" style="color:#66b3ff;font-weight:bold;">TellMe (CurseForge)</a>，進入存檔並在聊天欄輸入指令（點擊複製）：',
+        '📂 <b>檔案位置：</b> <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code>',
+        '2. <b>不安裝 TellMe（透過 CraftTweaker）：</b>輸入 <button type="button" onclick="window.copyDumpCmd(\'/ct names\', this)" style="background:#141414;color:#66b3ff;border:1px solid #66b3ff;padding:2px 8px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;">📋 /ct names</button> 並上傳 <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/crafttweaker.log</code>。'
+    ],
+    ko: [
+        '1. <b>가장 좋은 방법 (아이템 이름 포함):</b> 가벼운 <a href="https://curseforge.com" target="_blank" style="color:#66b3ff;font-weight:bold;">TellMe (CurseForge)</a> 모드를 설치하고 월드에 접속해 채팅창에 명령어를 입력하세요 (클릭 시 복사):',
+        '📂 <b>파일 위치:</b> <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/config/tellme/items-csv_....csv</code>',
+        '2. <b>TellMe 없이 추출 (CraftTweaker):</b> 채팅창에 <button type="button" onclick="window.copyDumpCmd(\'/ct names\', this)" style="background:#141414;color:#66b3ff;border:1px solid #66b3ff;padding:2px 8px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;">📋 /ct names</button> 입력 후 <code style="background:#111;padding:2px 5px;border-radius:3px;color:#ffcc00;">.minecraft/crafttweaker.log</code> 파일을 업로드하세요.'
+    ]
+};
+
+const _prevApplyEarth20 = window.applyEarth20Translations;
+window.applyEarth20Translations = function() {
+    if (typeof _prevApplyEarth20 === 'function') _prevApplyEarth20();
+    const langKey = (typeof currentLang !== 'undefined' && window.earth20I18n[currentLang]) ? currentLang : 'ru';
+    const d = window.earth20I18n[langKey];
+
+    // 1. Чистим дубли в кнопках "Выбрать файл дампа" и "Загр. пресет"
+    const cleanFileLabel = (inputSelector, newText) => {
+        const inp = document.querySelector(inputSelector);
+        if (!inp || !inp.parentElement) return;
+        const lbl = inp.parentElement;
+        lbl.innerHTML = '';
+        lbl.appendChild(document.createTextNode(newText));
+        lbl.appendChild(inp);
+    };
+    cleanFileLabel('#modDumpFileInput', d.modDumpUploadBtn);
+    cleanFileLabel('#modPanel_table input[type="file"]', d.btnImportPreset);
+
+    // 2. Переводим 3 строки внутри блока #modDumpHelpBox
+    const helpLines = window.earth20HelpHtml[langKey] || window.earth20HelpHtml.ru;
+    const helpDivs = document.querySelectorAll('#modDumpHelpBox > div');
+    if (helpDivs.length >= 4) {
+        helpDivs[0].innerHTML = helpLines[0];
+        helpDivs[2].innerHTML = helpLines[1];
+        helpDivs[3].innerHTML = helpLines[2];
+    }
+
+    // 3. Переводим заглушку пустой таблицы, если она сейчас на экране
+    const emptyCell = document.querySelector('#modManagerTableBody td[colspan="4"]');
+    if (emptyCell) emptyCell.innerText = d.tableEmptyMsg;
+};
+
+// Переводим сообщение о пустой таблице при каждой перерисовке вкладок
+const _origRenderModTable = window.renderModManagerTable;
+window.renderModManagerTable = function() {
+    if (typeof _origRenderModTable === 'function') _origRenderModTable();
+    const langKey = (typeof currentLang !== 'undefined' && window.earth20I18n[currentLang]) ? currentLang : 'ru';
+    const d = window.earth20I18n[langKey];
+    const emptyCell = document.querySelector('#modManagerTableBody td[colspan="4"]');
+    if (emptyCell && d) {
+        emptyCell.innerText = window.parsedModDumpItems.length > 300 && emptyCell.innerText.includes('300')
+            ? d.tableLimitMsg
+            : d.tableEmptyMsg;
+    }
+};
+
+setTimeout(() => { window.applyEarth20Translations(); }, 350);
+
+const _origRenderModChips = window.renderModFilterChips;
+window.renderModFilterChips = function() {
+    if (typeof _origRenderModChips === 'function') _origRenderModChips();
+    const langKey = (typeof currentLang !== 'undefined' && window.earth20I18n[currentLang]) ? currentLang : 'ru';
+    const d = window.earth20I18n[langKey];
+    const emptyBox = document.querySelector('#modDumpFilterBox > div');
+    if (emptyBox && d && (!window.parsedModDumpItems || window.parsedModDumpItems.length === 0)) {
+        emptyBox.innerText = d.modEmptyList;
+    }
+};
+setTimeout(() => { window.applyEarth20Translations(); }, 400);
 
 </script>
 <!--
